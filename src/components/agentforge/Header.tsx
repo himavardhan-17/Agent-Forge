@@ -1,4 +1,4 @@
-import { SalesforceLogo, VardhamanLogo, VencorpiaLogo } from './logos';
+import { AgentforgeLogo, VardhamanLogo, VencorpiaLogo } from './logos';
 
 export function Header() {
   return (
@@ -13,12 +13,12 @@ export function Header() {
           </div>
           <div className="flex flex-col items-center md:items-end">
             <div className="flex items-center gap-4">
-              <SalesforceLogo className="h-12 w-auto" />
+              <AgentforgeLogo className="h-12 w-auto" />
               <VencorpiaLogo className="h-8 w-auto" />
             </div>
             <p className="mt-2 text-[10px] text-muted-foreground">
-              Powered by Salesforce Agentforce Club • Registration Platform by
-              Vencorporpia
+              Powered by Agentforce Club • Registration Platform by
+              Vencorpia
             </p>
           </div>
         </div>

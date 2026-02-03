@@ -1,56 +1,35 @@
-import type { SVGProps } from 'react';
+import Image from 'next/image';
+import type { ComponentProps } from 'react';
 
-export const VardhamanLogo = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 20"
+type ImageProps = Omit<ComponentProps<typeof Image>, 'src' | 'alt' >;
+
+export const VardhamanLogo = (props: ImageProps) => (
+  <Image
+    src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Fvardhaman.png?alt=media&token=9eda2c13-94c8-4476-bf5d-b168427bcd29"
+    alt="Vardhaman College of Engineering Logo"
+    width={1058}
+    height={164}
+    priority
     {...props}
-    aria-label="Vardhaman College of Engineering Logo"
-  >
-    <text
-      x="50"
-      y="15"
-      fontFamily="Arial, sans-serif"
-      fontSize="12"
-      fontWeight="bold"
-      textAnchor="middle"
-      fill="#032D60"
-    >
-      VARDHAMAN
-    </text>
-  </svg>
+  />
 );
 
-export const SalesforceLogo = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 168 117"
+export const AgentforgeLogo = (props: ImageProps) => (
+  <Image
+    src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Feventforge.jpeg?alt=media&token=1eff4e8a-3d6a-447a-8ecb-e68e8c625478"
+    alt="Agentforge Logo"
+    width={128}
+    height={128}
     {...props}
-    aria-label="Salesforce Logo"
-  >
-    <path
-      fill="#00A1E0"
-      d="M107.6 34.4c-4.9-5.2-12.6-7.1-21.6-4.9-9.1 2.2-16.5 8.9-18.9 18.2-2.4 9.2.6 18.8 6.9 25.1 4.2 4.2 9.7 6.4 15.3 6.4 4.9 0 9.8-1.6 13.9-4.9 7.1-5.6 9.8-14.4 7.2-22.9-1.8-5.9-6-10.9-11.4-13.6-4-2-8.5-2.2-12.7-1-.9.3-1.8.8-2.6 1.4-1.9 1.4-3.4 3.1-4.4 5.2-.9 1.8-1.4 3.7-1.4 5.7 0 5.8 4.7 10.5 10.5 10.5 1.5 0 3-.3 4.4-.9 3-1.3 5.3-3.6 6.5-6.5.9-2.1 1-4.4.3-6.6-.9-2.8-3-5.1-5.8-6.2-1-.4-2-.6-3-.6-1.5 0-2.8.6-3.8 1.6-1.1 1.2-1.7 2.8-1.5 4.4.3 2.5 2.3 4.5 4.8 4.8 2.5.3 4.8-1.2 5.6-3.5.5-1.3.4-2.8-.3-4-.9-1.5-2.5-2.5-4.2-2.5-1.1 0-2.2.5-2.9 1.3-.8.9-1.2 2.1-1.1 3.3.1 1.9 1.7 3.4 3.6 3.6 1.9.1 3.7-1 4.3-2.8.4-.9.4-1.9.1-2.8-.5-1.4-1.7-2.3-3.1-2.3-1.3 0-2.4 1-2.6 2.3-.1.9 0 1.8.5 2.5.6.8 1.5 1.2 2.5 1.1 1.5-.1 2.8-1.2 3.1-2.6.2-1.1.1-2.3-.4-3.2-.8-1.4-2.3-2.2-3.8-2-1.2.1-2.3.8-2.8 1.8-.4.8-.5 1.7-.2 2.5.4.9 1.2 1.5 2.2 1.5.9 0 1.8-.5 2.2-1.3.5-.9.6-2 .1-2.9-.6-1.2-1.8-1.9-3.1-1.7-.9.1-1.7.7-2.1 1.4-.4.6-.5 1.3-.3 2 .2.7.8 1.2 1.5 1.2.6 0 1.2-.3 1.5-.8.3-.5.4-1.1.2-1.7-.3-.8-1-1.3-1.8-1.2-.6.1-1.1.5-1.3 1-.2.4-.2.9-.1 1.3.1.5.5.8 1 .8.4 0 .8-.2 1-.5.2-.3.3-.7.2-1-.1-.4-.5-.7-.9-.6-.4 0-.7.2-.8.5-.1.2-.1.5 0 .7.1.2.3.4.6.4.2 0 .5-.1.6-.3.1-.2.2-.4.1-.6 0-.2-.2-.4-.4-.4-.2 0-.3.1-.4.2s-.1.3-.1.5c0 .1.1.2.2.2.1 0 .2-.1.3-.1s.1-.2.1-.3c0-.1-.1-.1-.1-.1z"
-    />
-  </svg>
+  />
 );
 
-export const VencorpiaLogo = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 20"
+export const VencorpiaLogo = (props: ImageProps) => (
+  <Image
+    src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Flogo.png?alt=media&token=9bf80b80-ba37-457b-99e5-b524bba24922"
+    alt="Vencorpia Logo"
+    width={500}
+    height={82}
     {...props}
-    aria-label="Vencorpia Logo"
-  >
-    <text
-      x="5"
-      y="15"
-      fontFamily="Verdana, sans-serif"
-      fontSize="10"
-      fontWeight="bold"
-      fill="#4A4A4A"
-    >
-      Vencorpia
-    </text>
-  </svg>
+  />
 );
