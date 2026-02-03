@@ -7,6 +7,11 @@ const TShirtSizeEnum = z.enum(TSHIRT_SIZES, {
   required_error: 'T-shirt size is required.',
 });
 
+const paymentScreenshotSchema = z.any().refine(
+  (value) => (value?.size > 0) || (value?.length > 0 && value?.[0]?.size > 0),
+  'Payment screenshot is required.'
+);
+
 export const bootcampSchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
   email: z.string().email('Please enter a valid email address.'),
@@ -14,9 +19,7 @@ export const bootcampSchema = z.object({
   college: z.string().min(3, 'College name must be at least 3 characters.'),
   tshirtSize: TShirtSizeEnum,
   transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
-  paymentScreenshot: z
-    .any()
-    .refine((file) => file?.size > 0, 'Payment screenshot is required.'),
+  paymentScreenshot: paymentScreenshotSchema,
 });
 export type BootcampFormValues = z.infer<typeof bootcampSchema>;
 
@@ -57,9 +60,7 @@ export const hackathonComboSchema = z
     member4TshirtSize: TShirtSizeEnum.optional(),
 
     transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
-    paymentScreenshot: z
-      .any()
-      .refine((file) => file?.size > 0, 'Payment screenshot is required.'),
+    paymentScreenshot: paymentScreenshotSchema,
   })
   .superRefine((data, ctx) => {
     if (data.teamSize === '4') {
