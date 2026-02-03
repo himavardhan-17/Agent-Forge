@@ -21,7 +21,6 @@ export async function registerForEvent(
 
   try {
     if (eventType === 'bootcamp') {
-      const paymentScreenshotFile = formData.get('paymentScreenshot');
       const rawData = {
         fullName: formData.get('fullName'),
         email: formData.get('email'),
@@ -29,7 +28,7 @@ export async function registerForEvent(
         college: formData.get('college'),
         tshirtSize: formData.get('tshirtSize'),
         transactionId: formData.get('transactionId'),
-        paymentScreenshot: paymentScreenshotFile instanceof File && paymentScreenshotFile.size > 0 ? paymentScreenshotFile : undefined,
+        paymentScreenshot: formData.get('paymentScreenshot'),
       };
       
       const parsedData = bootcampSchema.safeParse(rawData);
@@ -49,7 +48,6 @@ export async function registerForEvent(
       });
     } else if (eventType === 'hackathon' || eventType === 'combo') {
       const teamSizeValue = formData.get('teamSize');
-      const paymentScreenshotFile = formData.get('paymentScreenshot');
       const rawData = {
         teamName: formData.get('teamName'),
         teamSize: teamSizeValue,
@@ -74,7 +72,7 @@ export async function registerForEvent(
         member4College: teamSizeValue === '4' ? formData.get('member4College') : undefined,
         member4TshirtSize: teamSizeValue === '4' ? formData.get('member4TshirtSize') : undefined,
         transactionId: formData.get('transactionId'),
-        paymentScreenshot: paymentScreenshotFile instanceof File && paymentScreenshotFile.size > 0 ? paymentScreenshotFile : undefined,
+        paymentScreenshot: formData.get('paymentScreenshot'),
       };
 
       const parsedData = hackathonComboSchema.safeParse(rawData);
