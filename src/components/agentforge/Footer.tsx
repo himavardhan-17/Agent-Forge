@@ -5,7 +5,7 @@ export function Footer() {
         <p>Organised by Vardhaman Salesforce Agentforce Club</p>
         <p className="mt-1">Powered by Salesforce</p>
         <p className="mt-1">
-          Registration & Payments handled by Vencorpia
+          Registration handled by Vencorpia
         </p>
       </div>
     </footer>

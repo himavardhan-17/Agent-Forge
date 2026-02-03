@@ -20,7 +20,22 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        {children}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="video-background"
+        >
+          <source
+            src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2F4779866-hd_1920_1080_30fps.mp4?alt=media&token=78ea1805-65d7-4d76-b352-74c38b0a88a1"
+            type="video/mp4"
+          />
+          Your browser does not support the video tag.
+        </video>
+        <div className="relative z-0">
+          {children}
+        </div>
         <Toaster />
       </body>
     </html>
