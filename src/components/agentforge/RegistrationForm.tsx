@@ -1,3 +1,5 @@
+'use client';
+
 import { BootcampForm } from './BootcampForm';
 import { HackathonComboForm } from './HackathonComboForm';
 import type { EventType } from '@/lib/types';
