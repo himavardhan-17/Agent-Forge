@@ -2,7 +2,7 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect } from 'react';
 
 import {
   bootcampSchema,
@@ -29,7 +29,6 @@ import {
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowRight } from 'lucide-react';
 
@@ -44,7 +43,7 @@ export function BootcampForm() {
     },
   });
 
-  const [state, formAction] = useFormState(registerForEvent, {
+  const [state, formAction] = useActionState(registerForEvent, {
     status: 'idle',
   });
   const { toast } = useToast();

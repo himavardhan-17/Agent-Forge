@@ -2,7 +2,7 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect, useState } from 'react';
 
 import {
   hackathonComboSchema,
@@ -38,7 +38,6 @@ import {
 } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Separator } from '@/components/ui/separator';
-import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowRight, Users } from 'lucide-react';
 
@@ -61,7 +60,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
     },
   });
 
-  const [state, formAction] = useFormState(registerForEvent, {
+  const [state, formAction] = useActionState(registerForEvent, {
     status: 'idle',
   });
   const { toast } = useToast();
