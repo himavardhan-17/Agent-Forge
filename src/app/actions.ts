@@ -38,8 +38,10 @@ export async function registerForEvent(
         return { status: 'error', message: 'Invalid form data. Please check all fields.' };
       }
       
+      const { paymentScreenshot, ...bootcampData } = parsedData.data;
+      
       await addDoc(collection(db, 'bootcamp_registrations'), {
-        ...parsedData.data,
+        ...bootcampData,
         eventType,
         paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
@@ -80,7 +82,7 @@ export async function registerForEvent(
         return { status: 'error', message: 'Invalid form data. Please check all fields.' };
       }
       
-      const data = parsedData.data;
+      const { paymentScreenshot, ...data } = parsedData.data;
 
       const hackathonRegistrationData: any = {
         eventType,
