@@ -54,9 +54,13 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       teamLeadName: '',
       teamLeadEmail: '',
       teamLeadPhone: '',
+      teamLeadTshirtSize: undefined,
       member2Name: '',
+      member2TshirtSize: undefined,
       member3Name: '',
+      member3TshirtSize: undefined,
       member4Name: '',
+      member4TshirtSize: undefined,
     },
   });
 
@@ -141,6 +145,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           onValueChange={field.onChange}
                           defaultValue={field.value}
                           className="flex items-center gap-6"
+                          name={field.name}
                         >
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
@@ -222,6 +227,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
+                        name={field.name}
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -279,6 +285,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
+                            name={field.name}
                           >
                             <FormControl>
                               <SelectTrigger>
@@ -330,6 +337,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
+                            name={field.name}
                           >
                             <FormControl>
                               <SelectTrigger>
@@ -382,6 +390,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                             <Select
                               onValueChange={field.onChange}
                               defaultValue={field.value}
+                              name={field.name}
                             >
                               <FormControl>
                                 <SelectTrigger>

@@ -40,6 +40,7 @@ export function BootcampForm() {
       email: '',
       phone: '',
       college: '',
+      tshirtSize: undefined,
     },
   });
 
@@ -140,6 +141,7 @@ export function BootcampForm() {
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
+                      name={field.name}
                     >
                       <FormControl>
                         <SelectTrigger>
