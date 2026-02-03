@@ -52,12 +52,22 @@ export async function registerForEvent(
         teamLeadName: formData.get('teamLeadName'),
         teamLeadEmail: formData.get('teamLeadEmail'),
         teamLeadPhone: formData.get('teamLeadPhone'),
+        teamLeadCollege: formData.get('teamLeadCollege'),
         teamLeadTshirtSize: formData.get('teamLeadTshirtSize'),
         member2Name: formData.get('member2Name'),
+        member2Email: formData.get('member2Email'),
+        member2Phone: formData.get('member2Phone'),
+        member2College: formData.get('member2College'),
         member2TshirtSize: formData.get('member2TshirtSize'),
         member3Name: formData.get('member3Name'),
+        member3Email: formData.get('member3Email'),
+        member3Phone: formData.get('member3Phone'),
+        member3College: formData.get('member3College'),
         member3TshirtSize: formData.get('member3TshirtSize'),
         member4Name: teamSizeValue === '4' ? formData.get('member4Name') : undefined,
+        member4Email: teamSizeValue === '4' ? formData.get('member4Email') : undefined,
+        member4Phone: teamSizeValue === '4' ? formData.get('member4Phone') : undefined,
+        member4College: teamSizeValue === '4' ? formData.get('member4College') : undefined,
         member4TshirtSize: teamSizeValue === '4' ? formData.get('member4TshirtSize') : undefined,
         transactionId: formData.get('transactionId'),
         paymentScreenshot: formData.get('paymentScreenshot'),
@@ -70,39 +80,62 @@ export async function registerForEvent(
         return { status: 'error', message: 'Invalid form data. Please check all fields.' };
       }
       
-      const { 
-        teamName, teamSize, teamLeadName, teamLeadEmail, teamLeadPhone, teamLeadTshirtSize, 
-        member2Name, member2TshirtSize, member3Name, member3TshirtSize, 
-        member4Name, member4TshirtSize, transactionId
-      } = parsedData.data;
+      const data = parsedData.data;
 
-      const registrationData: any = {
+      const hackathonRegistrationData: any = {
         eventType,
-        teamName,
-        teamSize: Number(teamSize),
+        teamName: data.teamName,
+        teamSize: Number(data.teamSize),
         teamLead: {
-          name: teamLeadName,
-          email: teamLeadEmail,
-          phone: teamLeadPhone,
-          tshirtSize: teamLeadTshirtSize,
+          name: data.teamLeadName,
+          email: data.teamLeadEmail,
+          phone: data.teamLeadPhone,
+          college: data.teamLeadCollege,
+          tshirtSize: data.teamLeadTshirtSize,
         },
         teamMembers: [
-          { name: member2Name, tshirtSize: member2TshirtSize },
-          { name: member3Name, tshirtSize: member3TshirtSize },
+          { name: data.member2Name, email: data.member2Email, phone: data.member2Phone, college: data.member2College, tshirtSize: data.member2TshirtSize },
+          { name: data.member3Name, email: data.member3Email, phone: data.member3Phone, college: data.member3College, tshirtSize: data.member3TshirtSize },
         ],
-        transactionId,
+        transactionId: data.transactionId,
         paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       };
 
-      if (teamSize === '4' && member4Name && member4TshirtSize) {
-        registrationData.teamMembers.push({
-          name: member4Name,
-          tshirtSize: member4TshirtSize,
+      if (data.teamSize === '4' && data.member4Name && data.member4TshirtSize && data.member4Email && data.member4Phone && data.member4College) {
+        hackathonRegistrationData.teamMembers.push({
+          name: data.member4Name,
+          email: data.member4Email,
+          phone: data.member4Phone,
+          college: data.member4College,
+          tshirtSize: data.member4TshirtSize,
         });
       }
 
-      await addDoc(collection(db, 'hackathon_registrations'), registrationData);
+      await addDoc(collection(db, 'hackathon_registrations'), hackathonRegistrationData);
+
+      if (eventType === 'combo') {
+        const bootcampMembers = [
+          { fullName: data.teamLeadName, email: data.teamLeadEmail, phone: data.teamLeadPhone, college: data.teamLeadCollege, tshirtSize: data.teamLeadTshirtSize },
+          { fullName: data.member2Name, email: data.member2Email, phone: data.member2Phone, college: data.member2College, tshirtSize: data.member2TshirtSize },
+          { fullName: data.member3Name, email: data.member3Email, phone: data.member3Phone, college: data.member3College, tshirtSize: data.member3TshirtSize },
+        ];
+
+        if (data.teamSize === '4' && data.member4Name && data.member4Email && data.member4Phone && data.member4College && data.member4TshirtSize) {
+          bootcampMembers.push({ fullName: data.member4Name, email: data.member4Email, phone: data.member4Phone, college: data.member4College, tshirtSize: data.member4TshirtSize });
+        }
+
+        for (const member of bootcampMembers) {
+          await addDoc(collection(db, 'bootcamp_registrations'), {
+            ...member,
+            eventType: 'bootcamp_from_combo',
+            transactionId: data.transactionId,
+            paymentStatus: 'verification_pending',
+            timestamp: serverTimestamp(),
+          });
+        }
+      }
+
     } else {
       return { status: 'error', message: 'Invalid event type.' };
     }

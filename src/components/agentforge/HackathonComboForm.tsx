@@ -53,12 +53,22 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       teamLeadName: '',
       teamLeadEmail: '',
       teamLeadPhone: '',
+      teamLeadCollege: '',
       teamLeadTshirtSize: undefined,
       member2Name: '',
+      member2Email: '',
+      member2Phone: '',
+      member2College: '',
       member2TshirtSize: undefined,
       member3Name: '',
+      member3Email: '',
+      member3Phone: '',
+      member3College: '',
       member3TshirtSize: undefined,
       member4Name: '',
+      member4Email: '',
+      member4Phone: '',
+      member4College: '',
       member4TshirtSize: undefined,
       transactionId: '',
     },
@@ -91,6 +101,9 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
   useEffect(() => {
     if (teamSize === '3') {
       form.setValue('member4Name', undefined);
+      form.setValue('member4Email', undefined);
+      form.setValue('member4Phone', undefined);
+      form.setValue('member4College', undefined);
       form.setValue('member4TshirtSize', undefined);
     }
   }, [teamSize, form]);
@@ -106,6 +119,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
             </CardTitle>
             <CardDescription>
               Please fill in the details for your team to complete registration.
+              {eventType === 'combo' && " All fields are required for each member to register them for the bootcamp."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
@@ -216,6 +230,19 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                     </FormItem>
                   )}
                 />
+                 <FormField
+                  control={form.control}
+                  name="teamLeadCollege"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Lead's College Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Vardhaman College of Engineering" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <FormField
                   control={form.control}
                   name="teamLeadTshirtSize"
@@ -276,6 +303,45 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                     />
                     <FormField
                       control={form.control}
+                      name="member2Email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input placeholder="member2@example.com" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="member2Phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone</FormLabel>
+                          <FormControl>
+                            <Input placeholder="9876543210" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="member2College"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>College</FormLabel>
+                          <FormControl>
+                            <Input placeholder="College Name" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
                       name="member2TshirtSize"
                       render={({ field }) => (
                         <FormItem>
@@ -321,6 +387,45 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <FormLabel>Name</FormLabel>
                           <FormControl>
                             <Input placeholder="Member 3 Name" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="member3Email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input placeholder="member3@example.com" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="member3Phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone</FormLabel>
+                          <FormControl>
+                            <Input placeholder="9876543210" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name="member3College"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>College</FormLabel>
+                          <FormControl>
+                            <Input placeholder="College Name" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -374,6 +479,45 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                             <FormLabel>Name</FormLabel>
                             <FormControl>
                               <Input placeholder="Member 4 Name" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="member4Email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email</FormLabel>
+                            <FormControl>
+                              <Input placeholder="member4@example.com" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="member4Phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Phone</FormLabel>
+                            <FormControl>
+                              <Input placeholder="9876543210" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="member4College"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>College</FormLabel>
+                            <FormControl>
+                              <Input placeholder="College Name" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>

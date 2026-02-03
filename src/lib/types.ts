@@ -33,15 +33,25 @@ export const hackathonComboSchema = z
     teamLeadPhone: z
       .string()
       .min(10, "Lead's phone number must be at least 10 digits."),
+    teamLeadCollege: z.string().min(3, 'College name is required.'),
     teamLeadTshirtSize: TShirtSizeEnum,
 
     member2Name: z.string().min(3, "Member 2's name is required."),
+    member2Email: z.string().email("Member 2's email is required."),
+    member2Phone: z.string().min(10, "Member 2's phone must be at least 10 digits."),
+    member2College: z.string().min(3, "Member 2's college is required."),
     member2TshirtSize: TShirtSizeEnum,
 
     member3Name: z.string().min(3, "Member 3's name is required."),
+    member3Email: z.string().email("Member 3's email is required."),
+    member3Phone: z.string().min(10, "Member 3's phone must be at least 10 digits."),
+    member3College: z.string().min(3, "Member 3's college is required."),
     member3TshirtSize: TShirtSizeEnum,
 
     member4Name: z.string().optional(),
+    member4Email: z.string().email().optional(),
+    member4Phone: z.string().min(10).optional(),
+    member4College: z.string().min(3).optional(),
     member4TshirtSize: TShirtSizeEnum.optional(),
 
     transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
@@ -54,6 +64,27 @@ export const hackathonComboSchema = z
           code: z.ZodIssueCode.custom,
           message: "Member 4's name is required.",
           path: ['member4Name'],
+        });
+      }
+      if (!data.member4Email) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Member 4's email is required.",
+          path: ['member4Email'],
+        });
+      }
+      if (!data.member4Phone || data.member4Phone.length < 10) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Member 4's phone number is required.",
+          path: ['member4Phone'],
+        });
+      }
+       if (!data.member4College || data.member4College.length < 3) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Member 4's college is required.",
+          path: ['member4College'],
         });
       }
       if (!data.member4TshirtSize) {
