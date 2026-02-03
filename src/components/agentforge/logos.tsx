@@ -28,8 +28,8 @@ export const VencorpiaLogo = (props: ImageProps) => (
   <Image
     src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Flogo.png?alt=media&token=9bf80b80-ba37-457b-99e5-b524bba24922"
     alt="Vencorpia Logo"
-    width={500}
-    height={82}
+    width={128}
+    height={128}
     {...props}
   />
 );
