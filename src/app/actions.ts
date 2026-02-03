@@ -1,3 +1,4 @@
+
 'use server';
 
 import { db, storage } from '@/lib/firebase';
@@ -85,7 +86,7 @@ export async function registerForEvent(
       });
     } else if (eventType === 'hackathon' || eventType === 'combo') {
       const teamSizeValue = formData.get('teamSize');
-      const rawData = {
+      const rawData: { [key: string]: any } = {
         teamName: formData.get('teamName'),
         teamSize: teamSizeValue,
         teamLeadName: formData.get('teamLeadName'),
@@ -103,19 +104,17 @@ export async function registerForEvent(
         member3Phone: formData.get('member3Phone'),
         member3College: formData.get('member3College'),
         member3TshirtSize: formData.get('member3TshirtSize'),
-        member4Name:
-          teamSizeValue === '4' ? formData.get('member4Name') : undefined,
-        member4Email:
-          teamSizeValue === '4' ? formData.get('member4Email') : undefined,
-        member4Phone:
-          teamSizeValue === '4' ? formData.get('member4Phone') : undefined,
-        member4College:
-          teamSizeValue === '4' ? formData.get('member4College') : undefined,
-        member4TshirtSize:
-          teamSizeValue === '4' ? formData.get('member4TshirtSize') : undefined,
         transactionId: formData.get('transactionId'),
         paymentScreenshot: paymentScreenshotFile,
       };
+
+      if (teamSizeValue === '4') {
+        rawData.member4Name = formData.get('member4Name');
+        rawData.member4Email = formData.get('member4Email');
+        rawData.member4Phone = formData.get('member4Phone');
+        rawData.member4College = formData.get('member4College');
+        rawData.member4TshirtSize = formData.get('member4TshirtSize');
+      }
 
       const parsedData = hackathonComboSchema.safeParse(rawData);
 
