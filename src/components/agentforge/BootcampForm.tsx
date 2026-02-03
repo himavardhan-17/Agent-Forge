@@ -27,9 +27,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle } from 'lucide-react';
+import { Separator } from '../ui/separator';
 
 export function BootcampForm() {
   const form = useForm<BootcampFormValues>({
@@ -40,6 +41,7 @@ export function BootcampForm() {
       phone: '',
       college: '',
       tshirtSize: undefined,
+      transactionId: '',
     },
   });
 
@@ -51,7 +53,11 @@ export function BootcampForm() {
   useEffect(() => {
     if (state.status === 'success') {
       form.reset();
-      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
+      toast({
+        title: 'Registration Submitted!',
+        description:
+          'Your registration has been submitted successfully. We will verify your payment and get back to you.',
+      });
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
@@ -65,12 +71,14 @@ export function BootcampForm() {
     <Form {...form}>
       <form action={formAction}>
         <input type="hidden" name="eventType" value="bootcamp" />
-        <input type="hidden" name="tshirtSize" value={form.watch('tshirtSize') || ''} />
         <Card>
           <CardHeader>
             <CardTitle className="text-brand-dark-heading">
-              Bootcamp Registration
+              Bootcamp Registration Form
             </CardTitle>
+            <CardDescription>
+              Fill in your details below to complete your registration.
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -138,6 +146,7 @@ export function BootcampForm() {
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
+                      name="tshirtSize"
                     >
                       <FormControl>
                         <SelectTrigger>
@@ -157,6 +166,43 @@ export function BootcampForm() {
                 )}
               />
             </div>
+            
+            <Separator />
+
+            <div className="space-y-6">
+               <h3 className="text-lg font-semibold text-brand-dark-heading">
+                Payment Details
+              </h3>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="transactionId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Transaction ID</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter your payment transaction ID" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="paymentScreenshot"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Payment Screenshot</FormLabel>
+                      <FormControl>
+                        <Input type="file" accept="image/*" {...form.register("paymentScreenshot")} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
             <div className="flex justify-end pt-6">
               <Button
                 type="submit"
@@ -164,8 +210,8 @@ export function BootcampForm() {
                 className="w-full sm:w-auto"
                 disabled={isPending}
               >
-                {isPending ? 'Submitting...' : 'Proceed to Payment'}
-                {!isPending && <ArrowRight />}
+                {isPending ? 'Submitting...' : 'Submit Registration'}
+                {!isPending && <CheckCircle />}
               </Button>
             </div>
           </CardContent>

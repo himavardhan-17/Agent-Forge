@@ -2,7 +2,7 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect } from 'react';
 
 import {
   hackathonComboSchema,
@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -39,7 +38,7 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowRight, Users } from 'lucide-react';
+import { CheckCircle, Users } from 'lucide-react';
 
 interface HackathonComboFormProps {
   eventType: Extract<EventType, 'hackathon' | 'combo'>;
@@ -61,6 +60,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       member3TshirtSize: undefined,
       member4Name: '',
       member4TshirtSize: undefined,
+      transactionId: '',
     },
   });
 
@@ -70,12 +70,14 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
   const { toast } = useToast();
 
   const teamSize = form.watch('teamSize');
-  const [totalAmount, setTotalAmount] = useState(615 * 3);
 
   useEffect(() => {
     if (state.status === 'success') {
       form.reset();
-      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
+      toast({
+        title: 'Registration Submitted!',
+        description: 'Your team\'s registration has been submitted. We will verify your payment and get back to you.',
+      });
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
@@ -87,9 +89,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
   }, [state, toast, form]);
 
   useEffect(() => {
-    const size = parseInt(teamSize, 10);
-    setTotalAmount(615 * size);
-    if (size === 3) {
+    if (teamSize === '3') {
       form.setValue('member4Name', undefined);
       form.setValue('member4TshirtSize', undefined);
     }
@@ -99,21 +99,13 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
     <Form {...form}>
       <form action={formAction}>
         <input type="hidden" name="eventType" value={eventType} />
-        <input type="hidden" name="teamSize" value={form.watch('teamSize')} />
-        <input type="hidden" name="teamLeadTshirtSize" value={form.watch('teamLeadTshirtSize') || ''} />
-        <input type="hidden" name="member2TshirtSize" value={form.watch('member2TshirtSize') || ''} />
-        <input type="hidden" name="member3TshirtSize" value={form.watch('member3TshirtSize') || ''} />
-        {teamSize === '4' && (
-          <input type="hidden" name="member4TshirtSize" value={form.watch('member4TshirtSize') || ''} />
-        )}
-
         <Card>
           <CardHeader>
             <CardTitle className="text-brand-dark-heading capitalize">
-              {eventType} Registration
+              {eventType} Registration Form
             </CardTitle>
             <CardDescription>
-              Please fill in the details for your team. You will be redirected to payment after submission.
+              Please fill in the details for your team to complete registration.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
@@ -147,6 +139,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           onValueChange={field.onChange}
                           defaultValue={field.value}
                           className="flex items-center gap-6"
+                          name="teamSize"
                         >
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
@@ -232,6 +225,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
+                        name="teamLeadTshirtSize"
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -289,6 +283,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
+                            name="member2TshirtSize"
                           >
                             <FormControl>
                               <SelectTrigger>
@@ -340,6 +335,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
+                            name="member3TshirtSize"
                           >
                             <FormControl>
                               <SelectTrigger>
@@ -392,6 +388,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                             <Select
                               onValueChange={field.onChange}
                               defaultValue={field.value}
+                              name="member4TshirtSize"
                             >
                               <FormControl>
                                 <SelectTrigger>
@@ -416,38 +413,53 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
               )}
             </div>
 
-            <Separator className="my-8" />
-
-            {/* Payment Section */}
-            <div className="rounded-lg bg-accent/50 p-6">
-              <h3 className="mb-2 text-lg font-semibold text-brand-dark-heading">
-                Proceed to Payment
+            <Separator />
+            
+            <div className="space-y-6">
+               <h3 className="text-lg font-semibold text-brand-dark-heading">
+                Payment Details
               </h3>
-              <p className="mb-4 text-muted-foreground">
-                Please review all details before submitting. You will be redirected to the payment page to complete your registration. The total amount is shown for your reference.
-              </p>
-              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm font-medium">
-                    Total amount to pay:
-                  </p>
-                  <p className="text-3xl font-bold text-brand-dark-heading">
-                    ₹{totalAmount}{' '}
-                    <span className="text-base font-normal text-muted-foreground">
-                      (₹615 × {teamSize} members) + taxes
-                    </span>
-                  </p>
-                </div>
+              <p className="text-sm text-muted-foreground">The Team Lead must enter the Transaction ID for the single payment made for the whole team.</p>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="transactionId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Transaction ID</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter your payment transaction ID" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="paymentScreenshot"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Payment Screenshot</FormLabel>
+                      <FormControl>
+                        <Input type="file" accept="image/*" {...form.register("paymentScreenshot")} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end pt-6">
                 <Button
                   type="submit"
                   size="lg"
                   className="w-full sm:w-auto"
                   disabled={isPending}
                 >
-                  {isPending ? 'Submitting...' : 'Proceed to Payment'}
-                  {!isPending && <ArrowRight />}
+                  {isPending ? 'Submitting...' : 'Submit Registration'}
+                  {!isPending && <CheckCircle />}
                 </Button>
-              </div>
             </div>
           </CardContent>
         </Card>

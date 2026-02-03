@@ -10,6 +10,7 @@ import { RegistrationForm } from '@/components/agentforge/RegistrationForm';
 import { InfoBox } from '@/components/agentforge/InfoBox';
 import { SupportSection } from '@/components/agentforge/SupportSection';
 import { Footer } from '@/components/agentforge/Footer';
+import { PaymentInstructions } from '@/components/agentforge/PaymentInstructions';
 
 export default function AgentforgePage() {
   const [selectedEvent, setSelectedEvent] = useState<EventType>('bootcamp');
@@ -24,6 +25,7 @@ export default function AgentforgePage() {
             selectedEvent={selectedEvent}
             onSelectEvent={setSelectedEvent}
           />
+          <PaymentInstructions />
           <RegistrationForm key={selectedEvent} eventType={selectedEvent} />
           <InfoBox />
           <SupportSection />

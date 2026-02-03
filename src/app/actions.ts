@@ -27,6 +27,8 @@ export async function registerForEvent(
         phone: formData.get('phone'),
         college: formData.get('college'),
         tshirtSize: formData.get('tshirtSize'),
+        transactionId: formData.get('transactionId'),
+        paymentScreenshot: formData.get('paymentScreenshot'),
       };
       
       const parsedData = bootcampSchema.safeParse(rawData);
@@ -39,7 +41,7 @@ export async function registerForEvent(
       await addDoc(collection(db, 'bootcamp_registrations'), {
         ...parsedData.data,
         eventType,
-        paymentStatus: 'payment_pending',
+        paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       });
     } else if (eventType === 'hackathon' || eventType === 'combo') {
@@ -57,6 +59,8 @@ export async function registerForEvent(
         member3TshirtSize: formData.get('member3TshirtSize'),
         member4Name: teamSizeValue === '4' ? formData.get('member4Name') : undefined,
         member4TshirtSize: teamSizeValue === '4' ? formData.get('member4TshirtSize') : undefined,
+        transactionId: formData.get('transactionId'),
+        paymentScreenshot: formData.get('paymentScreenshot'),
       };
 
       const parsedData = hackathonComboSchema.safeParse(rawData);
@@ -69,10 +73,10 @@ export async function registerForEvent(
       const { 
         teamName, teamSize, teamLeadName, teamLeadEmail, teamLeadPhone, teamLeadTshirtSize, 
         member2Name, member2TshirtSize, member3Name, member3TshirtSize, 
-        member4Name, member4TshirtSize
+        member4Name, member4TshirtSize, transactionId
       } = parsedData.data;
 
-      const registrationData = {
+      const registrationData: any = {
         eventType,
         teamName,
         teamSize: Number(teamSize),
@@ -86,7 +90,8 @@ export async function registerForEvent(
           { name: member2Name, tshirtSize: member2TshirtSize },
           { name: member3Name, tshirtSize: member3TshirtSize },
         ],
-        paymentStatus: 'payment_pending',
+        transactionId,
+        paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       };
 

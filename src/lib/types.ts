@@ -13,6 +13,8 @@ export const bootcampSchema = z.object({
   phone: z.string().min(10, 'Phone number must be at least 10 digits.'),
   college: z.string().min(3, 'College name must be at least 3 characters.'),
   tshirtSize: TShirtSizeEnum,
+  transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
+  paymentScreenshot: z.any().optional(),
 });
 export type BootcampFormValues = z.infer<typeof bootcampSchema>;
 
@@ -41,6 +43,9 @@ export const hackathonComboSchema = z
 
     member4Name: z.string().optional(),
     member4TshirtSize: TShirtSizeEnum.optional(),
+
+    transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
+    paymentScreenshot: z.any().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.teamSize === '4') {
