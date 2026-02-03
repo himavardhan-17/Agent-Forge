@@ -5,7 +5,7 @@ import {
   bootcampSchema,
   hackathonComboSchema,
 } from '@/lib/types';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { revalidatePath } from 'next/cache';
 
 type FormState = {
@@ -40,12 +40,14 @@ export async function registerForEvent(
       
       const { paymentScreenshot, ...bootcampData } = parsedData.data;
       
-      await addDoc(collection(db, 'bootcamp_registrations'), {
+      const registrationRef = doc(db, 'bootcamp_registrations', bootcampData.phone);
+      await setDoc(registrationRef, {
         ...bootcampData,
         eventType,
         paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       });
+
     } else if (eventType === 'hackathon' || eventType === 'combo') {
       const teamSizeValue = formData.get('teamSize');
       const rawData = {
@@ -114,7 +116,8 @@ export async function registerForEvent(
         });
       }
 
-      await addDoc(collection(db, 'hackathon_registrations'), hackathonRegistrationData);
+      const hackathonRef = doc(db, 'hackathon_registrations', data.teamLeadPhone);
+      await setDoc(hackathonRef, hackathonRegistrationData);
 
       if (eventType === 'combo') {
         const bootcampMembers = [
@@ -128,7 +131,9 @@ export async function registerForEvent(
         }
 
         for (const member of bootcampMembers) {
-          await addDoc(collection(db, 'bootcamp_registrations'), {
+          if (!member.phone) continue;
+          const bootcampRef = doc(db, 'bootcamp_registrations', member.phone);
+          await setDoc(bootcampRef, {
             ...member,
             eventType: 'bootcamp_from_combo',
             transactionId: data.transactionId,
