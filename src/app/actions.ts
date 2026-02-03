@@ -33,7 +33,7 @@ export async function registerForEvent(
     | 'bootcamp'
     | 'hackathon'
     | 'combo';
-  const paymentScreenshotFile = formData.get('paymentScreenshot') as File;
+  const paymentScreenshotFile = formData.get('paymentScreenshot');
 
   try {
     if (eventType === 'bootcamp') {
@@ -58,13 +58,14 @@ export async function registerForEvent(
       }
 
       const { paymentScreenshot, ...bootcampData } = parsedData.data;
+      const phoneId = bootcampData.phone.replace(/\D/g, '');
 
       let paymentScreenshotURL = '';
-      if (paymentScreenshot instanceof File && paymentScreenshot.size > 0) {
+      if (paymentScreenshot && (paymentScreenshot as File).size > 0) {
         paymentScreenshotURL = await uploadScreenshot(
-          paymentScreenshot,
+          paymentScreenshot as File,
           eventType,
-          bootcampData.phone
+          phoneId
         );
       } else {
         return { status: 'error', message: 'Payment screenshot is required.' };
@@ -73,7 +74,7 @@ export async function registerForEvent(
       const registrationRef = doc(
         db,
         'bootcamp_registrations',
-        bootcampData.phone
+        phoneId
       );
       await setDoc(registrationRef, {
         ...bootcampData,
@@ -127,13 +128,14 @@ export async function registerForEvent(
       }
 
       const { paymentScreenshot, ...data } = parsedData.data;
+      const teamLeadPhoneId = data.teamLeadPhone.replace(/\D/g, '');
 
       let paymentScreenshotURL = '';
-      if (paymentScreenshot instanceof File && paymentScreenshot.size > 0) {
+       if (paymentScreenshot && (paymentScreenshot as File).size > 0) {
         paymentScreenshotURL = await uploadScreenshot(
-          paymentScreenshot,
+          paymentScreenshot as File,
           eventType,
-          data.teamLeadPhone
+          teamLeadPhoneId
         );
       } else {
         return { status: 'error', message: 'Payment screenshot is required.' };
@@ -192,7 +194,7 @@ export async function registerForEvent(
       const hackathonRef = doc(
         db,
         'hackathon_registrations',
-        data.teamLeadPhone
+        teamLeadPhoneId
       );
       await setDoc(hackathonRef, hackathonRegistrationData);
 
@@ -240,7 +242,8 @@ export async function registerForEvent(
 
         for (const member of bootcampMembers) {
           if (!member.phone) continue;
-          const bootcampRef = doc(db, 'bootcamp_registrations', member.phone);
+          const memberPhoneId = member.phone.replace(/\D/g, '');
+          const bootcampRef = doc(db, 'bootcamp_registrations', memberPhoneId);
           await setDoc(bootcampRef, {
             ...member,
             eventType: 'bootcamp_from_combo',
