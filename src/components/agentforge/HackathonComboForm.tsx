@@ -55,8 +55,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       teamLeadEmail: '',
       teamLeadPhone: '',
       teamLeadTshirtSize: undefined,
-      transactionId: '',
-      paymentScreenshot: undefined,
       member2Name: '',
       member2TshirtSize: undefined,
       member3Name: '',
@@ -76,12 +74,8 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
 
   useEffect(() => {
     if (state.status === 'success') {
-      toast({
-        title: 'Registration Submitted!',
-        description:
-          "Your team's registration has been received and is pending verification.",
-      });
       form.reset();
+      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
@@ -105,13 +99,21 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
     <Form {...form}>
       <form action={formAction}>
         <input type="hidden" name="eventType" value={eventType} />
+        <input type="hidden" name="teamSize" value={form.watch('teamSize')} />
+        <input type="hidden" name="teamLeadTshirtSize" value={form.watch('teamLeadTshirtSize') || ''} />
+        <input type="hidden" name="member2TshirtSize" value={form.watch('member2TshirtSize') || ''} />
+        <input type="hidden" name="member3TshirtSize" value={form.watch('member3TshirtSize') || ''} />
+        {teamSize === '4' && (
+          <input type="hidden" name="member4TshirtSize" value={form.watch('member4TshirtSize') || ''} />
+        )}
+
         <Card>
           <CardHeader>
             <CardTitle className="text-brand-dark-heading capitalize">
               {eventType} Registration
             </CardTitle>
             <CardDescription>
-              Please fill in the details for your team.
+              Please fill in the details for your team. You will be redirected to payment after submission.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
@@ -145,7 +147,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           onValueChange={field.onChange}
                           defaultValue={field.value}
                           className="flex items-center gap-6"
-                          name={field.name}
                         >
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
@@ -231,7 +232,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
-                        name={field.name}
                       >
                         <FormControl>
                           <SelectTrigger>
@@ -253,58 +253,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
               </div>
             </div>
             
-            <Separator />
-
-            {/* Payment Verification */}
-            <div className="space-y-6">
-              <h3 className="text-lg font-semibold text-brand-dark-heading">
-                Payment Verification
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Only the Team Leader should make the one-time payment for the entire team and fill these details.
-              </p>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="transactionId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Transaction ID</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Enter payment transaction ID"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="paymentScreenshot"
-                  render={({ field: { onChange, ...fieldProps } }) => (
-                    <FormItem>
-                      <FormLabel>Payment Screenshot</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="file"
-                          accept="image/*"
-                          onChange={(event) => {
-                            onChange(
-                              event.target.files && event.target.files[0]
-                            );
-                          }}
-                          {...fieldProps}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
-
             <Separator />
 
             {/* Team Members */}
@@ -341,7 +289,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            name={field.name}
                           >
                             <FormControl>
                               <SelectTrigger>
@@ -393,7 +340,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            name={field.name}
                           >
                             <FormControl>
                               <SelectTrigger>
@@ -446,7 +392,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                             <Select
                               onValueChange={field.onChange}
                               defaultValue={field.value}
-                              name={field.name}
                             >
                               <FormControl>
                                 <SelectTrigger>
@@ -476,15 +421,15 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
             {/* Payment Section */}
             <div className="rounded-lg bg-accent/50 p-6">
               <h3 className="mb-2 text-lg font-semibold text-brand-dark-heading">
-                Registration Submission
+                Proceed to Payment
               </h3>
               <p className="mb-4 text-muted-foreground">
-                Please review all details before submitting. The total amount that should have been paid is shown below for your reference.
+                Please review all details before submitting. You will be redirected to the payment page to complete your registration. The total amount is shown for your reference.
               </p>
               <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-medium">
-                    Total amount paid:
+                    Total amount to pay:
                   </p>
                   <p className="text-3xl font-bold text-brand-dark-heading">
                     ₹{totalAmount}{' '}
@@ -499,7 +444,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                   className="w-full sm:w-auto"
                   disabled={isPending}
                 >
-                  {isPending ? 'Submitting...' : 'Submit Registration'}
+                  {isPending ? 'Submitting...' : 'Proceed to Payment'}
                   {!isPending && <ArrowRight />}
                 </Button>
               </div>

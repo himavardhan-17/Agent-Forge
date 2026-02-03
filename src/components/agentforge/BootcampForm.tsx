@@ -28,7 +28,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowRight } from 'lucide-react';
 
@@ -41,8 +40,6 @@ export function BootcampForm() {
       phone: '',
       college: '',
       tshirtSize: undefined,
-      transactionId: '',
-      paymentScreenshot: undefined,
     },
   });
 
@@ -53,12 +50,8 @@ export function BootcampForm() {
 
   useEffect(() => {
     if (state.status === 'success') {
-      toast({
-        title: 'Registration Submitted!',
-        description:
-          'Your registration has been received and is pending verification.',
-      });
       form.reset();
+      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
@@ -72,6 +65,7 @@ export function BootcampForm() {
     <Form {...form}>
       <form action={formAction}>
         <input type="hidden" name="eventType" value="bootcamp" />
+        <input type="hidden" name="tshirtSize" value={form.watch('tshirtSize') || ''} />
         <Card>
           <CardHeader>
             <CardTitle className="text-brand-dark-heading">
@@ -144,7 +138,6 @@ export function BootcampForm() {
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
-                      name={field.name}
                     >
                       <FormControl>
                         <SelectTrigger>
@@ -164,61 +157,14 @@ export function BootcampForm() {
                 )}
               />
             </div>
-            <Separator />
-            <div className="space-y-6">
-              <h3 className="text-lg font-semibold text-brand-dark-heading">
-                Payment Verification
-              </h3>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="transactionId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Transaction ID</FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="Enter your payment transaction ID"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="paymentScreenshot"
-                  render={({ field: { onChange, ...fieldProps } }) => (
-                    <FormItem>
-                      <FormLabel>Payment Screenshot</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="file"
-                          accept="image/*"
-                          onChange={(event) => {
-                            onChange(
-                              event.target.files && event.target.files[0]
-                            );
-                          }}
-                          {...fieldProps}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
-            <Separator className="my-8" />
-            <div className="flex justify-end">
+            <div className="flex justify-end pt-6">
               <Button
                 type="submit"
                 size="lg"
                 className="w-full sm:w-auto"
                 disabled={isPending}
               >
-                {isPending ? 'Submitting...' : 'Submit Registration'}
+                {isPending ? 'Submitting...' : 'Proceed to Payment'}
                 {!isPending && <ArrowRight />}
               </Button>
             </div>

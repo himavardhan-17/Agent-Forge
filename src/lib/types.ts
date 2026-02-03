@@ -7,32 +7,12 @@ const TShirtSizeEnum = z.enum(TSHIRT_SIZES, {
   required_error: 'T-shirt size is required.',
 });
 
-// Zod schema for file validation
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
-const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-const paymentScreenshotSchema = z
-  .any()
-  .refine((file): file is File => file instanceof File && file.size > 0, {
-    message: 'Payment screenshot is required.',
-  })
-  .refine(
-    (file): file is File => ACCEPTED_IMAGE_TYPES.includes(file.type),
-    'Only .jpg, .jpeg, .png and .webp formats are supported.'
-  )
-  .refine(
-    (file): file is File => file.size <= MAX_FILE_SIZE,
-    `Max image size is 5MB.`
-  );
-
-
 export const bootcampSchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
   email: z.string().email('Please enter a valid email address.'),
   phone: z.string().min(10, 'Phone number must be at least 10 digits.'),
   college: z.string().min(3, 'College name must be at least 3 characters.'),
   tshirtSize: TShirtSizeEnum,
-  transactionId: z.string().min(1, 'Transaction ID is required.'),
-  paymentScreenshot: paymentScreenshotSchema,
 });
 export type BootcampFormValues = z.infer<typeof bootcampSchema>;
 
@@ -52,8 +32,6 @@ export const hackathonComboSchema = z
       .string()
       .min(10, "Lead's phone number must be at least 10 digits."),
     teamLeadTshirtSize: TShirtSizeEnum,
-    transactionId: z.string().min(1, 'Transaction ID is required.'),
-    paymentScreenshot: paymentScreenshotSchema,
 
     member2Name: z.string().min(3, "Member 2's name is required."),
     member2TshirtSize: TShirtSizeEnum,
