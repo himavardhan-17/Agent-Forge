@@ -1,13 +1,15 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyC9hmnf1uRSwK2aEIKzQpcyj22GyaFKY6k",
+  authDomain: "agentforge-af647.firebaseapp.com",
+  projectId: "agentforge-af647",
+  storageBucket: "agentforge-af647.appspot.com",
+  messagingSenderId: "123153875315",
+  appId: "1:123153875315:web:10288402a47cc823128506",
+  measurementId: "G-TD84CL8ZF0"
 };
 
 // Initialize Firebase
