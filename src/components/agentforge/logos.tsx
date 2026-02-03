@@ -16,7 +16,7 @@ export const VardhamanLogo = (props: ImageProps) => (
 
 export const AgentforgeLogo = (props: ImageProps) => (
   <Image
-    src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Feventforge.jpeg?alt=media&token=1eff4e8a-3d6a-447a-8ecb-e68e8c625478"
+    src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Feventforge-removebg-preview.png?alt=media&token=aa648e9f-5c2e-4295-b249-c33b4d124ce2"
     alt="Agentforge Logo"
     width={128}
     height={128}
