@@ -74,9 +74,10 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       toast({
         title: 'Registration Submitted!',
         description:
-          'Please proceed with the payment to confirm your team\'s spot.',
+          "Redirecting you to payment to confirm your team's spot.",
       });
       form.reset();
+      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
