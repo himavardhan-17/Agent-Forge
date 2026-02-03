@@ -8,9 +8,20 @@ const TShirtSizeEnum = z.enum(TSHIRT_SIZES, {
 });
 
 const paymentScreenshotSchema = z.any().refine(
-  (value) => (value?.size > 0) || (value?.length > 0 && value?.[0]?.size > 0),
-  'Payment screenshot is required.'
+  (value) => {
+    // Client-side check (value is a FileList)
+    if (typeof window !== 'undefined' && value instanceof FileList) {
+      return value.length > 0 && value[0].size > 0;
+    }
+    // Server-side check (value is a File-like object from FormData)
+    if (typeof window === 'undefined' && value && typeof value.size === 'number') {
+      return value.size > 0;
+    }
+    return false;
+  },
+  { message: 'Payment screenshot is required.' }
 );
+
 
 export const bootcampSchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
