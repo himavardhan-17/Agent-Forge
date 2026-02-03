@@ -55,6 +55,8 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       teamLeadEmail: '',
       teamLeadPhone: '',
       teamLeadTshirtSize: undefined,
+      transactionId: '',
+      paymentScreenshot: undefined,
       member2Name: '',
       member2TshirtSize: undefined,
       member3Name: '',
@@ -64,11 +66,11 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
     },
   });
 
-  const [state, formAction] = useActionState(registerForEvent, {
+  const [state, formAction, isPending] = useActionState(registerForEvent, {
     status: 'idle',
   });
   const { toast } = useToast();
-  
+
   const teamSize = form.watch('teamSize');
   const [totalAmount, setTotalAmount] = useState(615 * 3);
 
@@ -77,15 +79,15 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       toast({
         title: 'Registration Submitted!',
         description:
-          "Redirecting you to payment to confirm your team's spot.",
+          "Your team's registration has been received and is pending verification.",
       });
       form.reset();
-      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
         title: 'Something went wrong',
-        description: state.message || 'There was an error with your submission.',
+        description:
+          state.message || 'There was an error with your submission.',
       });
     }
   }, [state, toast, form]);
@@ -98,8 +100,6 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       form.setValue('member4TshirtSize', undefined);
     }
   }, [teamSize, form]);
-
-  const { isSubmitting } = form.formState;
 
   return (
     <Form {...form}>
@@ -151,13 +151,17 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                             <FormControl>
                               <RadioGroupItem value="3" />
                             </FormControl>
-                            <FormLabel className="font-normal">3 Members</FormLabel>
+                            <FormLabel className="font-normal">
+                              3 Members
+                            </FormLabel>
                           </FormItem>
                           <FormItem className="flex items-center space-x-3 space-y-0">
                             <FormControl>
                               <RadioGroupItem value="4" />
                             </FormControl>
-                            <FormLabel className="font-normal">4 Members</FormLabel>
+                            <FormLabel className="font-normal">
+                              4 Members
+                            </FormLabel>
                           </FormItem>
                         </RadioGroup>
                       </FormControl>
@@ -242,6 +246,58 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                           ))}
                         </SelectContent>
                       </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+            
+            <Separator />
+
+            {/* Payment Verification */}
+            <div className="space-y-6">
+              <h3 className="text-lg font-semibold text-brand-dark-heading">
+                Payment Verification
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                Only the Team Leader should make the one-time payment for the entire team and fill these details.
+              </p>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="transactionId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Transaction ID</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Enter payment transaction ID"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="paymentScreenshot"
+                  render={({ field: { onChange, ...fieldProps } }) => (
+                    <FormItem>
+                      <FormLabel>Payment Screenshot</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="file"
+                          accept="image/*"
+                          onChange={(event) => {
+                            onChange(
+                              event.target.files && event.target.files[0]
+                            );
+                          }}
+                          {...fieldProps}
+                        />
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -416,22 +472,24 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
             </div>
 
             <Separator className="my-8" />
-            
+
             {/* Payment Section */}
             <div className="rounded-lg bg-accent/50 p-6">
               <h3 className="mb-2 text-lg font-semibold text-brand-dark-heading">
-                Payment Details
+                Registration Submission
               </h3>
               <p className="mb-4 text-muted-foreground">
-                Only the Team Leader should make the one-time payment for the entire team.
+                Please review all details before submitting. The total amount that should have been paid is shown below for your reference.
               </p>
               <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-medium">Total amount to be paid:</p>
+                  <p className="text-sm font-medium">
+                    Total amount paid:
+                  </p>
                   <p className="text-3xl font-bold text-brand-dark-heading">
                     ₹{totalAmount}{' '}
                     <span className="text-base font-normal text-muted-foreground">
-                       (₹615 × {teamSize} members) + taxes
+                      (₹615 × {teamSize} members) + taxes
                     </span>
                   </p>
                 </div>
@@ -439,10 +497,10 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                   type="submit"
                   size="lg"
                   className="w-full sm:w-auto"
-                  disabled={isSubmitting}
+                  disabled={isPending}
                 >
-                  {isSubmitting ? 'Submitting...' : 'Proceed to Payment'}
-                  {!isSubmitting && <ArrowRight />}
+                  {isPending ? 'Submitting...' : 'Submit Registration'}
+                  {!isPending && <ArrowRight />}
                 </Button>
               </div>
             </div>

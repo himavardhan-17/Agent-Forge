@@ -41,10 +41,12 @@ export function BootcampForm() {
       phone: '',
       college: '',
       tshirtSize: undefined,
+      transactionId: '',
+      paymentScreenshot: undefined,
     },
   });
 
-  const [state, formAction] = useActionState(registerForEvent, {
+  const [state, formAction, isPending] = useActionState(registerForEvent, {
     status: 'idle',
   });
   const { toast } = useToast();
@@ -53,10 +55,10 @@ export function BootcampForm() {
     if (state.status === 'success') {
       toast({
         title: 'Registration Submitted!',
-        description: 'Redirecting you to payment to confirm your spot.',
+        description:
+          'Your registration has been received and is pending verification.',
       });
       form.reset();
-      window.location.href = 'https://pages.razorpay.com/pl_S9g5oXDQNPdTKq/view';
     } else if (state.status === 'error') {
       toast({
         variant: 'destructive',
@@ -65,8 +67,6 @@ export function BootcampForm() {
       });
     }
   }, [state, toast, form]);
-
-  const { isSubmitting } = form.formState;
 
   return (
     <Form {...form}>
@@ -126,7 +126,10 @@ export function BootcampForm() {
                   <FormItem>
                     <FormLabel>College Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Vardhaman College of Engineering" {...field} />
+                      <Input
+                        placeholder="Vardhaman College of Engineering"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -161,34 +164,63 @@ export function BootcampForm() {
                 )}
               />
             </div>
-            <Separator className="my-8" />
-            <div className="rounded-lg bg-accent/50 p-6">
-              <h3 className="mb-2 text-lg font-semibold text-brand-dark-heading">
-                Payment Details
+            <Separator />
+            <div className="space-y-6">
+              <h3 className="text-lg font-semibold text-brand-dark-heading">
+                Payment Verification
               </h3>
-              <p className="mb-4 text-muted-foreground">
-                Each participant must pay individually to confirm their spot.
-              </p>
-              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm font-medium">Amount to be paid:</p>
-                  <p className="text-3xl font-bold text-brand-dark-heading">
-                    ₹399{' '}
-                    <span className="text-sm font-normal text-muted-foreground">
-                      + taxes
-                    </span>
-                  </p>
-                </div>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? 'Submitting...' : 'Proceed to Payment'}
-                  {!isSubmitting && <ArrowRight />}
-                </Button>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <FormField
+                  control={form.control}
+                  name="transactionId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Transaction ID</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Enter your payment transaction ID"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="paymentScreenshot"
+                  render={({ field: { onChange, ...fieldProps } }) => (
+                    <FormItem>
+                      <FormLabel>Payment Screenshot</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="file"
+                          accept="image/*"
+                          onChange={(event) => {
+                            onChange(
+                              event.target.files && event.target.files[0]
+                            );
+                          }}
+                          {...fieldProps}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
+            </div>
+            <Separator className="my-8" />
+            <div className="flex justify-end">
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full sm:w-auto"
+                disabled={isPending}
+              >
+                {isPending ? 'Submitting...' : 'Submit Registration'}
+                {!isPending && <ArrowRight />}
+              </Button>
             </div>
           </CardContent>
         </Card>
