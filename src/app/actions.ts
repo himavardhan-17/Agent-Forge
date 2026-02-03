@@ -1,11 +1,9 @@
 'use server';
 
-import { db } from '@/lib/firebase';
-import {
-  bootcampSchema,
-  hackathonComboSchema,
-} from '@/lib/types';
+import { db, storage } from '@/lib/firebase';
+import { bootcampSchema, hackathonComboSchema } from '@/lib/types';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { revalidatePath } from 'next/cache';
 
 type FormState = {
@@ -13,11 +11,29 @@ type FormState = {
   message?: string;
 };
 
+async function uploadScreenshot(
+  file: File,
+  eventType: string,
+  identifier: string
+): Promise<string> {
+  const filePath = `payment_screenshots/${eventType}/${identifier}/${Date.now()}-${
+    file.name
+  }`;
+  const storageRef = ref(storage, filePath);
+  const snapshot = await uploadBytes(storageRef, file);
+  const downloadURL = await getDownloadURL(snapshot.ref);
+  return downloadURL;
+}
+
 export async function registerForEvent(
   prevState: FormState,
   formData: FormData
 ): Promise<FormState> {
-  const eventType = formData.get('eventType') as 'bootcamp' | 'hackathon' | 'combo';
+  const eventType = formData.get('eventType') as
+    | 'bootcamp'
+    | 'hackathon'
+    | 'combo';
+  const paymentScreenshotFile = formData.get('paymentScreenshot') as File;
 
   try {
     if (eventType === 'bootcamp') {
@@ -28,26 +44,44 @@ export async function registerForEvent(
         college: formData.get('college'),
         tshirtSize: formData.get('tshirtSize'),
         transactionId: formData.get('transactionId'),
-        paymentScreenshot: formData.get('paymentScreenshot'),
+        paymentScreenshot: paymentScreenshotFile,
       };
-      
+
       const parsedData = bootcampSchema.safeParse(rawData);
-      
+
       if (!parsedData.success) {
         console.error(parsedData.error.flatten().fieldErrors);
-        return { status: 'error', message: 'Invalid form data. Please check all fields.' };
+        return {
+          status: 'error',
+          message: 'Invalid form data. Please check all fields.',
+        };
       }
-      
+
       const { paymentScreenshot, ...bootcampData } = parsedData.data;
-      
-      const registrationRef = doc(db, 'bootcamp_registrations', bootcampData.phone);
+
+      let paymentScreenshotURL = '';
+      if (paymentScreenshot instanceof File && paymentScreenshot.size > 0) {
+        paymentScreenshotURL = await uploadScreenshot(
+          paymentScreenshot,
+          eventType,
+          bootcampData.phone
+        );
+      } else {
+        return { status: 'error', message: 'Payment screenshot is required.' };
+      }
+
+      const registrationRef = doc(
+        db,
+        'bootcamp_registrations',
+        bootcampData.phone
+      );
       await setDoc(registrationRef, {
         ...bootcampData,
         eventType,
+        paymentScreenshotURL,
         paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       });
-
     } else if (eventType === 'hackathon' || eventType === 'combo') {
       const teamSizeValue = formData.get('teamSize');
       const rawData = {
@@ -68,23 +102,42 @@ export async function registerForEvent(
         member3Phone: formData.get('member3Phone'),
         member3College: formData.get('member3College'),
         member3TshirtSize: formData.get('member3TshirtSize'),
-        member4Name: teamSizeValue === '4' ? formData.get('member4Name') : undefined,
-        member4Email: teamSizeValue === '4' ? formData.get('member4Email') : undefined,
-        member4Phone: teamSizeValue === '4' ? formData.get('member4Phone') : undefined,
-        member4College: teamSizeValue === '4' ? formData.get('member4College') : undefined,
-        member4TshirtSize: teamSizeValue === '4' ? formData.get('member4TshirtSize') : undefined,
+        member4Name:
+          teamSizeValue === '4' ? formData.get('member4Name') : undefined,
+        member4Email:
+          teamSizeValue === '4' ? formData.get('member4Email') : undefined,
+        member4Phone:
+          teamSizeValue === '4' ? formData.get('member4Phone') : undefined,
+        member4College:
+          teamSizeValue === '4' ? formData.get('member4College') : undefined,
+        member4TshirtSize:
+          teamSizeValue === '4' ? formData.get('member4TshirtSize') : undefined,
         transactionId: formData.get('transactionId'),
-        paymentScreenshot: formData.get('paymentScreenshot'),
+        paymentScreenshot: paymentScreenshotFile,
       };
 
       const parsedData = hackathonComboSchema.safeParse(rawData);
 
       if (!parsedData.success) {
         console.error(parsedData.error.flatten().fieldErrors);
-        return { status: 'error', message: 'Invalid form data. Please check all fields.' };
+        return {
+          status: 'error',
+          message: 'Invalid form data. Please check all fields.',
+        };
       }
-      
+
       const { paymentScreenshot, ...data } = parsedData.data;
+
+      let paymentScreenshotURL = '';
+      if (paymentScreenshot instanceof File && paymentScreenshot.size > 0) {
+        paymentScreenshotURL = await uploadScreenshot(
+          paymentScreenshot,
+          eventType,
+          data.teamLeadPhone
+        );
+      } else {
+        return { status: 'error', message: 'Payment screenshot is required.' };
+      }
 
       const hackathonRegistrationData: any = {
         eventType,
@@ -98,15 +151,35 @@ export async function registerForEvent(
           tshirtSize: data.teamLeadTshirtSize,
         },
         teamMembers: [
-          { name: data.member2Name, email: data.member2Email, phone: data.member2Phone, college: data.member2College, tshirtSize: data.member2TshirtSize },
-          { name: data.member3Name, email: data.member3Email, phone: data.member3Phone, college: data.member3College, tshirtSize: data.member3TshirtSize },
+          {
+            name: data.member2Name,
+            email: data.member2Email,
+            phone: data.member2Phone,
+            college: data.member2College,
+            tshirtSize: data.member2TshirtSize,
+          },
+          {
+            name: data.member3Name,
+            email: data.member3Email,
+            phone: data.member3Phone,
+            college: data.member3College,
+            tshirtSize: data.member3TshirtSize,
+          },
         ],
         transactionId: data.transactionId,
+        paymentScreenshotURL,
         paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       };
 
-      if (data.teamSize === '4' && data.member4Name && data.member4TshirtSize && data.member4Email && data.member4Phone && data.member4College) {
+      if (
+        data.teamSize === '4' &&
+        data.member4Name &&
+        data.member4TshirtSize &&
+        data.member4Email &&
+        data.member4Phone &&
+        data.member4College
+      ) {
         hackathonRegistrationData.teamMembers.push({
           name: data.member4Name,
           email: data.member4Email,
@@ -116,18 +189,53 @@ export async function registerForEvent(
         });
       }
 
-      const hackathonRef = doc(db, 'hackathon_registrations', data.teamLeadPhone);
+      const hackathonRef = doc(
+        db,
+        'hackathon_registrations',
+        data.teamLeadPhone
+      );
       await setDoc(hackathonRef, hackathonRegistrationData);
 
       if (eventType === 'combo') {
         const bootcampMembers = [
-          { fullName: data.teamLeadName, email: data.teamLeadEmail, phone: data.teamLeadPhone, college: data.teamLeadCollege, tshirtSize: data.teamLeadTshirtSize },
-          { fullName: data.member2Name, email: data.member2Email, phone: data.member2Phone, college: data.member2College, tshirtSize: data.member2TshirtSize },
-          { fullName: data.member3Name, email: data.member3Email, phone: data.member3Phone, college: data.member3College, tshirtSize: data.member3TshirtSize },
+          {
+            fullName: data.teamLeadName,
+            email: data.teamLeadEmail,
+            phone: data.teamLeadPhone,
+            college: data.teamLeadCollege,
+            tshirtSize: data.teamLeadTshirtSize,
+          },
+          {
+            fullName: data.member2Name,
+            email: data.member2Email,
+            phone: data.member2Phone,
+            college: data.member2College,
+            tshirtSize: data.member2TshirtSize,
+          },
+          {
+            fullName: data.member3Name,
+            email: data.member3Email,
+            phone: data.member3Phone,
+            college: data.member3College,
+            tshirtSize: data.member3TshirtSize,
+          },
         ];
 
-        if (data.teamSize === '4' && data.member4Name && data.member4Email && data.member4Phone && data.member4College && data.member4TshirtSize) {
-          bootcampMembers.push({ fullName: data.member4Name, email: data.member4Email, phone: data.member4Phone, college: data.member4College, tshirtSize: data.member4TshirtSize });
+        if (
+          data.teamSize === '4' &&
+          data.member4Name &&
+          data.member4Email &&
+          data.member4Phone &&
+          data.member4College &&
+          data.member4TshirtSize
+        ) {
+          bootcampMembers.push({
+            fullName: data.member4Name,
+            email: data.member4Email,
+            phone: data.member4Phone,
+            college: data.member4College,
+            tshirtSize: data.member4TshirtSize,
+          });
         }
 
         for (const member of bootcampMembers) {
@@ -137,12 +245,12 @@ export async function registerForEvent(
             ...member,
             eventType: 'bootcamp_from_combo',
             transactionId: data.transactionId,
+            paymentScreenshotURL,
             paymentStatus: 'verification_pending',
             timestamp: serverTimestamp(),
           });
         }
       }
-
     } else {
       return { status: 'error', message: 'Invalid event type.' };
     }
