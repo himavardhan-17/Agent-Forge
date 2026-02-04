@@ -23,7 +23,7 @@ function formatValidationErrors(error: any): string {
     })
     .filter(Boolean)
     .join('; ');
-  return `Please check all fields. Errors: ${errorMessages}`;
+  return `Invalid form data. Please check all fields. Errors: ${errorMessages}`;
 }
 
 
@@ -69,7 +69,6 @@ export async function registerForEvent(
       const parsedData = bootcampSchema.safeParse(rawData);
 
       if (!parsedData.success) {
-        console.error('Validation Errors:', parsedData.error.flatten().fieldErrors);
         return {
           status: 'error',
           message: formatValidationErrors(parsedData.error),
@@ -139,7 +138,6 @@ export async function registerForEvent(
       const parsedData = hackathonComboSchema.safeParse(rawData);
 
       if (!parsedData.success) {
-        console.error('Validation Errors:', parsedData.error.flatten().fieldErrors);
         return {
           status: 'error',
           message: formatValidationErrors(parsedData.error),
@@ -199,13 +197,13 @@ export async function registerForEvent(
         timestamp: serverTimestamp(),
       };
 
-      if (data.teamSize === '4') {
+      if (data.teamSize === '4' && data.member4Name) {
         hackathonRegistrationData.teamMembers.push({
-          name: data.member4Name!,
-          email: data.member4Email!,
-          phone: data.member4Phone!,
-          college: data.member4College!,
-          tshirtSize: data.member4TshirtSize!,
+          name: data.member4Name,
+          email: data.member4Email,
+          phone: data.member4Phone,
+          college: data.member4College,
+          tshirtSize: data.member4TshirtSize,
         });
       }
 
@@ -241,19 +239,21 @@ export async function registerForEvent(
           },
         ];
 
-        if (data.teamSize === '4') {
+        if (data.teamSize === '4' && data.member4Name) {
           bootcampMembers.push({
-            fullName: data.member4Name!,
-            email: data.member4Email!,
-            phone: data.member4Phone!,
-            college: data.member4College!,
-            tshirtSize: data.member4TshirtSize!,
+            fullName: data.member4Name,
+            email: data.member4Email,
+            phone: data.member4Phone,
+            college: data.member4College,
+            tshirtSize: data.member4TshirtSize,
           });
         }
 
         for (const member of bootcampMembers) {
           if (!member.phone) continue;
           const memberPhoneId = member.phone.replace(/\D/g, '');
+          if (!memberPhoneId) continue;
+          
           const bootcampRef = doc(db, 'bootcamp_registrations', memberPhoneId);
           await setDoc(bootcampRef, {
             ...member,
