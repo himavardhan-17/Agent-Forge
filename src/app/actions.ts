@@ -12,6 +12,21 @@ type FormState = {
   message?: string;
 };
 
+function formatValidationErrors(error: any): string {
+  const fieldErrors = error.flatten().fieldErrors;
+  const errorMessages = Object.entries(fieldErrors)
+    .map(([field, messages]) => {
+        if (Array.isArray(messages)) {
+            return `${field}: ${messages.join(', ')}`;
+        }
+        return '';
+    })
+    .filter(Boolean)
+    .join('; ');
+  return `Please check all fields. Errors: ${errorMessages}`;
+}
+
+
 async function uploadScreenshot(
   file: File,
   eventType: string,
@@ -54,10 +69,10 @@ export async function registerForEvent(
       const parsedData = bootcampSchema.safeParse(rawData);
 
       if (!parsedData.success) {
-        console.error(parsedData.error.flatten().fieldErrors);
+        console.error('Validation Errors:', parsedData.error.flatten().fieldErrors);
         return {
           status: 'error',
-          message: 'Invalid form data. Please check all fields.',
+          message: formatValidationErrors(parsedData.error),
         };
       }
 
@@ -124,10 +139,10 @@ export async function registerForEvent(
       const parsedData = hackathonComboSchema.safeParse(rawData);
 
       if (!parsedData.success) {
-        console.error(parsedData.error.flatten().fieldErrors);
+        console.error('Validation Errors:', parsedData.error.flatten().fieldErrors);
         return {
           status: 'error',
-          message: 'Invalid form data. Please check all fields.',
+          message: formatValidationErrors(parsedData.error),
         };
       }
 
