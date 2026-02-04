@@ -1,4 +1,3 @@
-
 'use server';
 
 import { db, storage } from '@/lib/firebase';
@@ -6,6 +5,7 @@ import { bootcampSchema, hackathonComboSchema } from '@/lib/types';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 
 type FormState = {
   status: 'idle' | 'success' | 'error';
@@ -34,9 +34,12 @@ export async function registerForEvent(
     | 'bootcamp'
     | 'hackathon'
     | 'combo';
-  const paymentScreenshotFile = formData.get('paymentScreenshot');
+
+  let success = false;
 
   try {
+    const paymentScreenshotFile = formData.get('paymentScreenshot');
+
     if (eventType === 'bootcamp') {
       const rawData = {
         fullName: formData.get('fullName'),
@@ -61,13 +64,16 @@ export async function registerForEvent(
       const { paymentScreenshot, ...bootcampData } = parsedData.data;
       const phoneId = (bootcampData.phone || '').replace(/\D/g, '');
       if (!phoneId) {
-          return { status: 'error', message: 'A valid phone number is required.' };
+        return {
+          status: 'error',
+          message: 'A valid phone number is required.',
+        };
       }
 
       let paymentScreenshotURL = '';
-      if (paymentScreenshot && (paymentScreenshot as File).size > 0) {
+      if (paymentScreenshot && paymentScreenshot.size > 0) {
         paymentScreenshotURL = await uploadScreenshot(
-          paymentScreenshot as File,
+          paymentScreenshot,
           eventType,
           phoneId
         );
@@ -75,11 +81,7 @@ export async function registerForEvent(
         return { status: 'error', message: 'Payment screenshot is required.' };
       }
 
-      const registrationRef = doc(
-        db,
-        'bootcamp_registrations',
-        phoneId
-      );
+      const registrationRef = doc(db, 'bootcamp_registrations', phoneId);
       await setDoc(registrationRef, {
         ...bootcampData,
         eventType,
@@ -131,15 +133,17 @@ export async function registerForEvent(
 
       const { paymentScreenshot, ...data } = parsedData.data;
       const teamLeadPhoneId = (data.teamLeadPhone || '').replace(/\D/g, '');
-       if (!teamLeadPhoneId) {
-        return { status: 'error', message: 'A valid team lead phone number is required.' };
+      if (!teamLeadPhoneId) {
+        return {
+          status: 'error',
+          message: 'A valid team lead phone number is required.',
+        };
       }
 
-
       let paymentScreenshotURL = '';
-       if (paymentScreenshot && (paymentScreenshot as File).size > 0) {
+      if (paymentScreenshot && paymentScreenshot.size > 0) {
         paymentScreenshotURL = await uploadScreenshot(
-          paymentScreenshot as File,
+          paymentScreenshot,
           eventType,
           teamLeadPhoneId
         );
@@ -264,22 +268,40 @@ export async function registerForEvent(
       return { status: 'error', message: 'Invalid event type.' };
     }
 
-    revalidatePath('/');
-    return { status: 'success' };
+    success = true;
   } catch (error: any) {
     console.error('Registration Error:', error);
 
     if (error && typeof error === 'object' && 'code' in error) {
       switch (error.code) {
         case 'storage/unauthorized':
-          return { status: 'error', message: 'Permission Denied: Please check your Firebase Storage rules to allow uploads.' };
+          return {
+            status: 'error',
+            message:
+              'Permission Denied: Please check your Firebase Storage rules to allow uploads.',
+          };
         case 'storage/unknown':
-           return { status: 'error', message: 'An unknown storage error occurred. This can be due to CORS configuration on your bucket. Please check your Firebase project settings.' };
+          return {
+            status: 'error',
+            message:
+              'An unknown storage error occurred. This can be due to CORS configuration on your bucket. Please check your Firebase project settings.',
+          };
         default:
-          return { status: 'error', message: `A Firebase error occurred: ${error.code}` };
+          return {
+            status: 'error',
+            message: `A Firebase error occurred: ${error.code}`,
+          };
       }
     }
 
     return { status: 'error', message: 'An unexpected error occurred.' };
   }
+
+  if (success) {
+    revalidatePath('/');
+    redirect('/registration-success');
+  }
+
+  // This should not be reached if successful, but it satisfies TypeScript
+  return { status: 'idle', message: 'An unknown state occurred.' };
 }

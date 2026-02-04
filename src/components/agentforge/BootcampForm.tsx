@@ -51,21 +51,14 @@ export function BootcampForm() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (state.status === 'success') {
-      form.reset();
-      toast({
-        title: 'Registration Submitted!',
-        description:
-          'Your registration has been submitted successfully. We will verify your payment and get back to you.',
-      });
-    } else if (state.status === 'error') {
+    if (state.status === 'error') {
       toast({
         variant: 'destructive',
         title: 'Something went wrong',
         description: state.message || 'There was an error with your submission.',
       });
     }
-  }, [state, toast, form]);
+  }, [state, toast]);
 
   return (
     <Form {...form}>

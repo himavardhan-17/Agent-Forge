@@ -82,13 +82,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
   const teamSize = form.watch('teamSize');
 
   useEffect(() => {
-    if (state.status === 'success') {
-      form.reset();
-      toast({
-        title: 'Registration Submitted!',
-        description: 'Your team\'s registration has been submitted. We will verify your payment and get back to you.',
-      });
-    } else if (state.status === 'error') {
+    if (state.status === 'error') {
       toast({
         variant: 'destructive',
         title: 'Something went wrong',
@@ -96,7 +90,7 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
           state.message || 'There was an error with your submission.',
       });
     }
-  }, [state, toast, form]);
+  }, [state, toast]);
 
   useEffect(() => {
     if (teamSize === '3') {
