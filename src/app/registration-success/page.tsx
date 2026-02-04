@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
@@ -29,6 +29,11 @@ export default function RegistrationSuccessPage() {
             </Button>
           </div>
         </CardContent>
+        <CardFooter className="flex justify-center">
+          <p className="text-xs text-muted-foreground">
+            Registration platform by <span className="font-bold text-primary">Vencorpia</span>
+          </p>
+        </CardFooter>
       </Card>
     </div>
   );
