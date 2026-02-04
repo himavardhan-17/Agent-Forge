@@ -7,21 +7,36 @@ const TShirtSizeEnum = z.enum(TSHIRT_SIZES, {
   required_error: 'T-shirt size is required.',
 });
 
-const paymentScreenshotSchema = z.any().refine(
-  (value) => {
-    // Client-side check (value is a FileList)
-    if (typeof window !== 'undefined' && value instanceof FileList) {
-      return value.length > 0 && value[0].size > 0;
-    }
-    // Server-side check (value is a File-like object from FormData)
-    if (typeof window === 'undefined' && value && typeof value.size === 'number') {
-      return value.size > 0;
-    }
-    return false;
-  },
-  { message: 'Payment screenshot is required.' }
-);
-
+const paymentScreenshotSchema = z
+  .any()
+  .refine(
+    (value) => {
+      // Client-side check (value is a FileList)
+      if (typeof window !== 'undefined' && value instanceof FileList) {
+        return value.length > 0 && value[0] instanceof File;
+      }
+      // Server-side check (value is a File-like object from FormData)
+      if (
+        typeof window === 'undefined' &&
+        value &&
+        typeof value.size === 'number'
+      ) {
+        return value.size > 0;
+      }
+      return false;
+    },
+    { message: 'Payment screenshot is required.' }
+  )
+  .refine(
+    (value) => {
+      const file =
+        typeof window !== 'undefined' && value instanceof FileList
+          ? value[0]
+          : value;
+      return file && file.size > 0;
+    },
+    { message: 'Payment screenshot is required.' }
+  );
 
 export const bootcampSchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
@@ -54,13 +69,17 @@ export const hackathonComboSchema = z
 
     member2Name: z.string().min(3, "Member 2's name is required."),
     member2Email: z.string().email("Member 2's email is required."),
-    member2Phone: z.string().min(10, "Member 2's phone must be at least 10 digits."),
+    member2Phone: z
+      .string()
+      .min(10, "Member 2's phone must be at least 10 digits."),
     member2College: z.string().min(3, "Member 2's college is required."),
     member2TshirtSize: TShirtSizeEnum,
 
     member3Name: z.string().min(3, "Member 3's name is required."),
     member3Email: z.string().email("Member 3's email is required."),
-    member3Phone: z.string().min(10, "Member 3's phone must be at least 10 digits."),
+    member3Phone: z
+      .string()
+      .min(10, "Member 3's phone must be at least 10 digits."),
     member3College: z.string().min(3, "Member 3's college is required."),
     member3TshirtSize: TShirtSizeEnum,
 
@@ -75,39 +94,36 @@ export const hackathonComboSchema = z
   })
   .superRefine((data, ctx) => {
     if (data.teamSize === '4') {
-      if (typeof data.member4Name !== 'string' || data.member4Name.length < 3) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Member 4's name is required.",
-          path: ['member4Name'],
-        });
-      }
-      if (typeof data.member4Email !== 'string' || data.member4Email.length === 0) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Member 4's email is required.",
-          path: ['member4Email'],
-        });
-      }
-      if (typeof data.member4Phone !== 'string' || data.member4Phone.length < 10) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Member 4's phone number is required and must be at least 10 digits.",
-          path: ['member4Phone'],
-        });
-      }
-       if (typeof data.member4College !== 'string' || data.member4College.length < 3) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Member 4's college is required.",
-          path: ['member4College'],
-        });
-      }
-      if (!data.member4TshirtSize) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Member 4's T-shirt size is required.",
-          path: ['member4TshirtSize'],
+      const member4Schema = z.object({
+        member4Name: z.string().min(3, "Member 4's name is required."),
+        member4Email: z
+          .string()
+          .email("Member 4's email is required and must be valid."),
+        member4Phone: z
+          .string()
+          .min(
+            10,
+            "Member 4's phone number is required and must be at least 10 digits."
+          ),
+        member4College: z.string().min(3, "Member 4's college is required."),
+        member4TshirtSize: TShirtSizeEnum,
+      });
+
+      const member4Data = {
+        member4Name: data.member4Name,
+        member4Email: data.member4Email,
+        member4Phone: data.member4Phone,
+        member4College: data.member4College,
+        member4TshirtSize: data.member4TshirtSize,
+      };
+
+      const result = member4Schema.safeParse(member4Data);
+      if (!result.success) {
+        result.error.issues.forEach((issue) => {
+          ctx.addIssue({
+            ...issue,
+            path: [issue.path[0]], // Flatten path to point to the correct field
+          });
         });
       }
     }
