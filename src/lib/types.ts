@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 export type EventType = 'bootcamp' | 'hackathon' | 'combo' | null;
@@ -32,7 +33,7 @@ export const bootcampSchema = z.object({
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
   email: z.string().email('Please enter a valid email address.'),
   phone: z.string().min(10, 'Phone number must be at least 10 digits.'),
-  college: z.string().min(3, 'College name must be at least 3 characters.'),
+  college: z.string().min(1, 'College name is required.'),
   tshirtSize: TShirtSizeEnum,
   transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
   paymentScreenshot: paymentScreenshotSchema,
@@ -50,7 +51,7 @@ const hackathonComboBaseSchema = z.object({
   teamLeadPhone: z
     .string()
     .min(10, "Lead's phone number must be at least 10 digits."),
-  teamLeadCollege: z.string().min(3, 'College name is required.'),
+  teamLeadCollege: z.string().min(1, 'College name is required.'),
   teamLeadTshirtSize: TShirtSizeEnum,
 
   member2Name: z.string().min(3, "Member 2's name is required."),
@@ -58,7 +59,7 @@ const hackathonComboBaseSchema = z.object({
   member2Phone: z
     .string()
     .min(10, "Member 2's phone must be at least 10 digits."),
-  member2College: z.string().min(3, "Member 2's college is required."),
+  member2College: z.string().min(1, "Member 2's college is required."),
   member2TshirtSize: TShirtSizeEnum,
 
   member3Name: z.string().min(3, "Member 3's name is required."),
@@ -66,7 +67,7 @@ const hackathonComboBaseSchema = z.object({
   member3Phone: z
     .string()
     .min(10, "Member 3's phone must be at least 10 digits."),
-  member3College: z.string().min(3, "Member 3's college is required."),
+  member3College: z.string().min(1, "Member 3's college is required."),
   member3TshirtSize: TShirtSizeEnum,
 
   transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
@@ -84,7 +85,7 @@ export const hackathonComboSchema = z.discriminatedUnion('teamSize', [
     member4Phone: z
       .string()
       .min(10, "Member 4's phone must be at least 10 digits."),
-    member4College: z.string().min(3, "Member 4's college is required."),
+    member4College: z.string().min(1, "Member 4's college is required."),
     member4TshirtSize: TShirtSizeEnum,
   }),
 ], {
