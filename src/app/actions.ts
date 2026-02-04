@@ -184,20 +184,13 @@ export async function registerForEvent(
         timestamp: serverTimestamp(),
       };
 
-      if (
-        data.teamSize === '4' &&
-        data.member4Name &&
-        data.member4TshirtSize &&
-        data.member4Email &&
-        data.member4Phone &&
-        data.member4College
-      ) {
+      if (data.teamSize === '4') {
         hackathonRegistrationData.teamMembers.push({
-          name: data.member4Name,
-          email: data.member4Email,
-          phone: data.member4Phone,
-          college: data.member4College,
-          tshirtSize: data.member4TshirtSize,
+          name: data.member4Name!,
+          email: data.member4Email!,
+          phone: data.member4Phone!,
+          college: data.member4College!,
+          tshirtSize: data.member4TshirtSize!,
         });
       }
 
@@ -233,20 +226,13 @@ export async function registerForEvent(
           },
         ];
 
-        if (
-          data.teamSize === '4' &&
-          data.member4Name &&
-          data.member4Email &&
-          data.member4Phone &&
-          data.member4College &&
-          data.member4TshirtSize
-        ) {
+        if (data.teamSize === '4') {
           bootcampMembers.push({
-            fullName: data.member4Name,
-            email: data.member4Email,
-            phone: data.member4Phone,
-            college: data.member4College,
-            tshirtSize: data.member4TshirtSize,
+            fullName: data.member4Name!,
+            email: data.member4Email!,
+            phone: data.member4Phone!,
+            college: data.member4College!,
+            tshirtSize: data.member4TshirtSize!,
           });
         }
 
@@ -294,7 +280,7 @@ export async function registerForEvent(
       }
     }
 
-    return { status: 'error', message: 'An unexpected error occurred.' };
+    return { status: 'error', message: `An unexpected error occurred: ${error.message}` };
   }
 
   if (success) {
