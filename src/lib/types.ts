@@ -66,8 +66,8 @@ export const hackathonComboSchema = z
 
     member4Name: z.string().optional(),
     member4Email: z.string().email().optional(),
-    member4Phone: z.string().min(10).optional(),
-    member4College: z.string().min(3).optional(),
+    member4Phone: z.string().optional(),
+    member4College: z.string().optional(),
     member4TshirtSize: TShirtSizeEnum.optional(),
 
     transactionId: z.string().min(3, 'Please enter a valid Transaction ID.'),
@@ -75,28 +75,28 @@ export const hackathonComboSchema = z
   })
   .superRefine((data, ctx) => {
     if (data.teamSize === '4') {
-      if (!data.member4Name || data.member4Name.length < 3) {
+      if (typeof data.member4Name !== 'string' || data.member4Name.length < 3) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Member 4's name is required.",
           path: ['member4Name'],
         });
       }
-      if (!data.member4Email) {
+      if (typeof data.member4Email !== 'string' || data.member4Email.length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Member 4's email is required.",
           path: ['member4Email'],
         });
       }
-      if (!data.member4Phone || data.member4Phone.length < 10) {
+      if (typeof data.member4Phone !== 'string' || data.member4Phone.length < 10) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Member 4's phone number is required.",
+          message: "Member 4's phone number is required and must be at least 10 digits.",
           path: ['member4Phone'],
         });
       }
-       if (!data.member4College || data.member4College.length < 3) {
+       if (typeof data.member4College !== 'string' || data.member4College.length < 3) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Member 4's college is required.",

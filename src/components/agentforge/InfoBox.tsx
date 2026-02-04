@@ -9,8 +9,7 @@ export function InfoBox() {
       </h3>
       <div className="space-y-2 text-sm text-foreground/80">
         <p>
-          <strong>Payment Policy:</strong> All payments are processed through our
-          secure platform partner, Vencorpia. For team events (Hackathon/Combo),
+          <strong>Payment Policy:</strong> For team events (Hackathon/Combo),
           it is mandatory for the Team Leader to complete the full payment for
           all members in a single transaction.
         </p>

@@ -2,8 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Phone } from 'lucide-react';
 
 const contacts = [
-  { name: 'Pratham Lahoti', phone: '8688289059' },
-  { name: 'Niccunj Bajaj', phone: '7075172864' },
+  { name: 'Himavardhan', phone: '7670947089' },
+  { name: 'Sooraj', phone: '9963935922' },
 ];
 
 export function SupportSection() {

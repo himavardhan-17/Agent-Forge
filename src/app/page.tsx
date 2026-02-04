@@ -29,7 +29,7 @@ export default function AgentforgePage() {
   }, [selectedEvent]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background/90 backdrop-blur-sm">
+    <div className="flex min-h-screen flex-col bg-background/60 backdrop-blur-sm">
       <Header />
       <main className="container mx-auto w-full max-w-5xl flex-grow px-4 py-8 sm:px-6 lg:px-8">
         <div className="space-y-12">
