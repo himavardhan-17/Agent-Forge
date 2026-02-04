@@ -22,7 +22,7 @@ export default function RegistrationSuccessPage() {
             <CheckCircle className="h-16 w-16 text-green-500" />
             <CardTitle className="text-3xl font-bold text-brand-dark-heading">
                 Registration Submitted!
-            </Title>
+            </CardTitle>
             <CardDescription className="text-base">
                 Your registration has been received.
             </CardDescription>
