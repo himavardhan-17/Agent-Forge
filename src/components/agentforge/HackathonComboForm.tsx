@@ -6,10 +6,9 @@ import { useActionState, useEffect } from 'react';
 
 import {
   hackathonComboSchema,
-  type HackathonComboFormValues,
   TSHIRT_SIZES,
-  EventType,
 } from '@/lib/types';
+import type { HackathonComboFormValues, EventType } from '@/lib/types';
 import { registerForEvent } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import {
