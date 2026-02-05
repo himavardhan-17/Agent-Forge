@@ -41,7 +41,7 @@ export default function RegistrationSuccessPage({
         className="video-background-success"
       >
         <source
-          src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Fproduction_id_4779866%20(1080p).mp4?alt=media&token=e9c2f6d9-36c1-4824-9b57-69b61d368e73"
+          src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2F5311420-hd_1920_1080_25fps.mp4?alt=media&token=3be9a539-e17e-4772-b3e2-15597709c7ed"
           type="video/mp4"
         />
         Your browser does not support the video tag.
@@ -120,8 +120,10 @@ export default function RegistrationSuccessPage({
                   alt="Vencorpia Logo"
                   width={100}
                   height={100}
-                  className="h-8 w-auto"
+                  className="w-auto"
+                  priority
               />
+
               <p className="text-xs text-muted-foreground">
                   Registration platform by <span className="font-bold text-primary">Vencorpia</span>
               </p>

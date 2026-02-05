@@ -7,8 +7,8 @@ export const VardhamanLogo = (props: ImageProps) => (
   <Image
     src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Fvardhaman.png?alt=media&token=9eda2c13-94c8-4476-bf5d-b168427bcd29"
     alt="Vardhaman College of Engineering Logo"
-    width={1058}
-    height={164}
+    width={512}
+    height={512}
     priority
     {...props}
   />
