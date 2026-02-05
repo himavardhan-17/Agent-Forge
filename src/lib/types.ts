@@ -8,15 +8,16 @@ const TShirtSizeEnum = z.enum(TSHIRT_SIZES, {
   required_error: 'T-shirt size is required.',
 });
 
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB in bytes
+
 const paymentScreenshotSchema = z
   .any()
   .refine(
     (value) => {
-      // Client-side check (value is a FileList)
+      // This part checks for presence
       if (typeof window !== 'undefined' && value instanceof FileList) {
         return value.length > 0 && value[0] instanceof File && value[0].size > 0;
       }
-      // Server-side check (value is a File-like object from FormData)
       if (
         typeof window === 'undefined' &&
         value &&
@@ -27,6 +28,14 @@ const paymentScreenshotSchema = z
       return false;
     },
     { message: 'Payment screenshot is required and cannot be empty.' }
+  )
+  .refine(
+    (value) => {
+      // This part checks for size
+      const file = (typeof window !== 'undefined' && value instanceof FileList) ? value[0] : value;
+      return file && file.size <= MAX_FILE_SIZE;
+    },
+    { message: 'The payment screenshot must be less than 2MB.' }
   );
 
 export const bootcampSchema = z.object({
