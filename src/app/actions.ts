@@ -219,7 +219,7 @@ export async function registerForEvent(
       await setDoc(hackathonRef, hackathonRegistrationData);
        redirectUrl = `/registration-success?teamName=${encodeURIComponent(
         data.teamName
-      )}&event=${eventType}`;
+      )}&leadName=${encodeURIComponent(data.teamLeadName)}&event=${eventType}`;
 
       if (eventType === 'combo') {
         const bootcampMembers = [

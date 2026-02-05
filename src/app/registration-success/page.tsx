@@ -11,10 +11,11 @@ export default function RegistrationSuccessPage({
   searchParams: {
     name?: string;
     teamName?: string;
+    leadName?: string;
     event?: string;
   };
 }) {
-  const { name, teamName, event } = searchParams;
+  const { name, teamName, leadName, event } = searchParams;
 
   if (!name && !teamName) {
     redirect('/');
@@ -60,9 +61,16 @@ export default function RegistrationSuccessPage({
                 </p>
               )}
               {teamName && (
-                <p className="text-lg">
-                  Team <span className="font-bold text-primary">{teamName}</span> is registered!
-                </p>
+                <div className="space-y-1">
+                  <p className="text-lg">
+                    Team <span className="font-bold text-primary">{teamName}</span> is registered!
+                  </p>
+                  {leadName && (
+                     <p className="text-sm text-muted-foreground">
+                       Congratulations to team lead, {leadName}, and all members!
+                     </p>
+                  )}
+                </div>
               )}
               <p className="text-sm text-muted-foreground">
                 You have successfully registered for the <span className="font-semibold">{eventName}</span>.
