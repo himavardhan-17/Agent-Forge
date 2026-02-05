@@ -8,7 +8,7 @@ const TShirtSizeEnum = z.enum(TSHIRT_SIZES, {
   required_error: 'T-shirt size is required.',
 });
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
+const MAX_FILE_SIZE = 1 * 1024 * 1024; // 1MB in bytes
 
 const paymentScreenshotSchema = z
   .any()
@@ -35,11 +35,11 @@ const paymentScreenshotSchema = z
       const file = (typeof window !== 'undefined' && value instanceof FileList) ? value[0] : value;
       return file && file.size <= MAX_FILE_SIZE;
     },
-    { message: 'The payment screenshot must be less than 5MB.' }
+    { message: 'The payment screenshot must be less than 1MB.' }
   );
 
 export const bootcampSchema = z.object({
-  fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
+  fullName: z.string().min(1, 'Full name is required.'),
   email: z.string().email('Please enter a valid email address.'),
   phone: z.string().min(10, 'Phone number must be at least 10 digits.'),
   college: z.string().min(1, 'College name is required.'),

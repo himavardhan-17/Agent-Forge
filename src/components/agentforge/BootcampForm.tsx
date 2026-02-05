@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -29,7 +30,7 @@ import {
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowRight, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { Separator } from '../ui/separator';
 
 export function BootcampForm() {
@@ -189,6 +190,17 @@ export function BootcampForm() {
                       <FormControl>
                         <Input type="file" accept="image/*" {...form.register("paymentScreenshot")} />
                       </FormControl>
+                      <FormDescription className="text-xs space-y-1 mt-2">
+                        <p>The screenshot must be less than 1MB.</p>
+                        <p>If your image is larger, you can{' '}
+                          <a href="https://www.iloveimg.com/compress-image" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                            compress it here
+                          </a>.
+                        </p>
+                        <p className="font-bold text-destructive">
+                          IMPORTANT: Images larger than 1MB will cause a server error.
+                        </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}

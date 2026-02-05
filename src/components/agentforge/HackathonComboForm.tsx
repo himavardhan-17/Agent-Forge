@@ -8,13 +8,14 @@ import {
   hackathonComboSchema,
   TSHIRT_SIZES,
   type HackathonComboFormValues,
-  type EventType,
 } from '@/lib/types';
+import type { EventType } from '@/lib/types';
 import { registerForEvent } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -65,10 +66,10 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
       member3Phone: '',
       member3College: '',
       member3TshirtSize: undefined,
-      member4Name: '',
-      member4Email: '',
-      member4Phone: '',
-      member4College: '',
+      member4Name: undefined,
+      member4Email: undefined,
+      member4Phone: undefined,
+      member4College: undefined,
       member4TshirtSize: undefined,
       transactionId: '',
     },
@@ -581,6 +582,17 @@ export function HackathonComboForm({ eventType }: HackathonComboFormProps) {
                       <FormControl>
                         <Input type="file" accept="image/*" {...form.register("paymentScreenshot")} />
                       </FormControl>
+                      <FormDescription className="text-xs space-y-1 mt-2">
+                        <p>The screenshot must be less than 1MB.</p>
+                        <p>If your image is larger, you can{' '}
+                          <a href="https://www.iloveimg.com/compress-image" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+                            compress it here
+                          </a>.
+                        </p>
+                        <p className="font-bold text-destructive">
+                          IMPORTANT: Images larger than 1MB will cause a server error.
+                        </p>
+                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
