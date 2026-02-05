@@ -51,6 +51,7 @@ export async function registerForEvent(
     | 'combo';
 
   let success = false;
+  let redirectUrl = '/registration-success';
 
   try {
     const paymentScreenshotFile = formData.get('paymentScreenshot');
@@ -103,6 +104,9 @@ export async function registerForEvent(
         paymentStatus: 'verification_pending',
         timestamp: serverTimestamp(),
       });
+      redirectUrl = `/registration-success?name=${encodeURIComponent(
+        bootcampData.fullName
+      )}&event=bootcamp`;
     } else if (eventType === 'hackathon' || eventType === 'combo') {
       const teamSizeValue = formData.get('teamSize');
       const rawData: { [key: string]: any } = {
@@ -213,6 +217,9 @@ export async function registerForEvent(
         teamLeadPhoneId
       );
       await setDoc(hackathonRef, hackathonRegistrationData);
+       redirectUrl = `/registration-success?teamName=${encodeURIComponent(
+        data.teamName
+      )}&event=${eventType}`;
 
       if (eventType === 'combo') {
         const bootcampMembers = [
@@ -300,7 +307,7 @@ export async function registerForEvent(
 
   if (success) {
     revalidatePath('/');
-    redirect('/registration-success');
+    redirect(redirectUrl);
   }
 
   // This should not be reached if successful, but it satisfies TypeScript

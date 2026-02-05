@@ -3,10 +3,34 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { redirect } from 'next/navigation';
 
-export default function RegistrationSuccessPage() {
+export default function RegistrationSuccessPage({
+  searchParams,
+}: {
+  searchParams: {
+    name?: string;
+    teamName?: string;
+    event?: string;
+  };
+}) {
+  const { name, teamName, event } = searchParams;
+
+  if (!name && !teamName) {
+    redirect('/');
+  }
+
+  const eventName =
+    event === 'bootcamp'
+      ? 'Bootcamp'
+      : event === 'hackathon'
+      ? 'Hackathon'
+      : event === 'combo'
+      ? 'Combo (Bootcamp + Hackathon)'
+      : 'Agentforge 2026';
+
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background/60 p-4 backdrop-blur-sm">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background/15 p-4 backdrop-blur-sm">
       <Card className="w-full max-w-md relative overflow-hidden">
         <div className="absolute inset-0 z-0 flex items-center justify-center">
           <Image
@@ -14,7 +38,7 @@ export default function RegistrationSuccessPage() {
             alt="Vencorpia Logo Background"
             width={250}
             height={250}
-            className="opacity-5 pointer-events-none"
+            className="opacity-15 pointer-events-none"
           />
         </div>
         <div className="relative z-10">
@@ -27,20 +51,42 @@ export default function RegistrationSuccessPage() {
                 Your registration has been received.
             </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4 text-center">
+            <CardContent className="space-y-6 text-center">
+            
+            <div className="space-y-2 rounded-lg border border-primary/20 bg-accent/50 p-4">
+              {name && (
+                <p className="text-lg">
+                  Welcome, <span className="font-bold text-primary">{name}</span>!
+                </p>
+              )}
+              {teamName && (
+                <p className="text-lg">
+                  Team <span className="font-bold text-primary">{teamName}</span> is registered!
+                </p>
+              )}
+              <p className="text-sm text-muted-foreground">
+                You have successfully registered for the <span className="font-semibold">{eventName}</span>.
+              </p>
+            </div>
+            
             <p className="text-muted-foreground">
                 We will verify your payment and send a confirmation email shortly. Please keep an eye on your inbox (and spam folder, just in case).
             </p>
-            <p className="text-sm font-semibold">
-                Thank you for registering for Agentforge 2026!
-            </p>
-            <div className="pt-4">
+            
+            <div className="pt-2">
                 <Button asChild size="lg" className="w-full">
                 <Link href="/">Register Another Team/Participant</Link>
                 </Button>
             </div>
             </CardContent>
-            <CardFooter className="flex justify-center">
+            <CardFooter className="flex-col items-center justify-center gap-2 pt-4">
+            <Image
+                src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Flogo.png?alt=media&token=9bf80b80-ba37-457b-99e5-b524bba24922"
+                alt="Vencorpia Logo"
+                width={40}
+                height={40}
+                className="h-8 w-auto"
+            />
             <p className="text-xs text-muted-foreground">
                 Registration platform by <span className="font-bold text-primary">Vencorpia</span>
             </p>
