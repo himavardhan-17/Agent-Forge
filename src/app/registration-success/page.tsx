@@ -55,31 +55,37 @@ export default function RegistrationSuccessPage({
             </CardHeader>
             <CardContent className="space-y-6 text-center">
             
-            <div className="space-y-2 rounded-lg border border-primary/20 bg-accent/50 p-4">
+            <div className="space-y-4">
               {name && (
                 <p className="text-lg">
                   Welcome, <span className="font-bold text-primary">{name}</span>!
                 </p>
               )}
               {teamName && (
-                <div className="space-y-1">
-                  <p className="text-lg">
-                    Team <span className="font-bold text-primary">{teamName}</span> is registered!
-                  </p>
-                  {memberList.length > 0 && (
-                     <div className="space-y-1 pt-2 text-sm text-muted-foreground">
-                       <p className="font-semibold">Congratulations to the team:</p>
-                       {memberList.map((m, index) => (
-                         <p key={index}>
-                           {m}
-                           {index === 0 && <span className="ml-1 text-xs font-bold text-primary">(Lead)</span>}
-                         </p>
-                       ))}
-                     </div>
-                  )}
+                <p className="text-lg">
+                  Team <span className="font-bold text-primary">{teamName}</span> is registered!
+                </p>
+              )}
+
+              {memberList.length > 0 && (
+                <div className="text-left space-y-2 rounded-lg border border-primary/20 bg-accent/50 p-4">
+                  <p className="font-semibold text-brand-dark-heading">Congratulations to the team:</p>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                    {memberList.map((m, index) => (
+                      <li key={index}>
+                        {m}
+                        {index === 0 && (
+                          <span className="ml-1 text-xs font-bold text-primary">
+                            (Lead)
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
-              <p className="text-sm text-muted-foreground">
+
+              <p className="pt-2 text-muted-foreground">
                 You have successfully registered for the <span className="font-semibold">{eventName}</span>.
               </p>
             </div>

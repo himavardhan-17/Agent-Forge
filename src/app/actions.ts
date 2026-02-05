@@ -215,10 +215,8 @@ export async function registerForEvent(
         data.teamLeadName,
         data.member2Name,
         data.member3Name,
-      ];
-      if (data.teamSize === '4' && data.member4Name) {
-        members.push(data.member4Name);
-      }
+        data.teamSize === '4' ? data.member4Name : undefined,
+      ].filter(Boolean) as string[];
 
       const memberParams = members.map(m => `member=${encodeURIComponent(m)}`).join('&');
 
