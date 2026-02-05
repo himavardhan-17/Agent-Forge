@@ -210,6 +210,17 @@ export async function registerForEvent(
           tshirtSize: data.member4TshirtSize,
         });
       }
+      
+      const members = [
+        data.teamLeadName,
+        data.member2Name,
+        data.member3Name,
+      ];
+      if (data.teamSize === '4' && data.member4Name) {
+        members.push(data.member4Name);
+      }
+
+      const memberParams = members.map(m => `member=${encodeURIComponent(m)}`).join('&');
 
       const hackathonRef = doc(
         db,
@@ -219,7 +230,7 @@ export async function registerForEvent(
       await setDoc(hackathonRef, hackathonRegistrationData);
        redirectUrl = `/registration-success?teamName=${encodeURIComponent(
         data.teamName
-      )}&leadName=${encodeURIComponent(data.teamLeadName)}&event=${eventType}`;
+      )}&event=${eventType}&${memberParams}`;
 
       if (eventType === 'combo') {
         const bootcampMembers = [

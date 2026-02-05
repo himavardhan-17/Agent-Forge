@@ -11,11 +11,12 @@ export default function RegistrationSuccessPage({
   searchParams: {
     name?: string;
     teamName?: string;
-    leadName?: string;
     event?: string;
+    member?: string | string[];
   };
 }) {
-  const { name, teamName, leadName, event } = searchParams;
+  const { name, teamName, event, member } = searchParams;
+  const memberList = member ? (Array.isArray(member) ? member : [member]) : [];
 
   if (!name && !teamName) {
     redirect('/');
@@ -65,10 +66,16 @@ export default function RegistrationSuccessPage({
                   <p className="text-lg">
                     Team <span className="font-bold text-primary">{teamName}</span> is registered!
                   </p>
-                  {leadName && (
-                     <p className="text-sm text-muted-foreground">
-                       Congratulations to team lead, {leadName}, and all members!
-                     </p>
+                  {memberList.length > 0 && (
+                     <div className="space-y-1 pt-2 text-sm text-muted-foreground">
+                       <p className="font-semibold">Congratulations to the team:</p>
+                       {memberList.map((m, index) => (
+                         <p key={index}>
+                           {m}
+                           {index === 0 && <span className="ml-1 text-xs font-bold text-primary">(Lead)</span>}
+                         </p>
+                       ))}
+                     </div>
                   )}
                 </div>
               )}
@@ -91,8 +98,8 @@ export default function RegistrationSuccessPage({
             <Image
                 src="https://firebasestorage.googleapis.com/v0/b/agentforge-af647.firebasestorage.app/o/Logos%2Flogo.png?alt=media&token=9bf80b80-ba37-457b-99e5-b524bba24922"
                 alt="Vencorpia Logo"
-                width={40}
-                height={40}
+                width={100}
+                height={100}
                 className="h-8 w-auto"
             />
             <p className="text-xs text-muted-foreground">
