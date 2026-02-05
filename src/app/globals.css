@@ -18,6 +18,18 @@ body {
   object-fit: cover;
 }
 
+.video-background-success {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -99;
+  object-fit: cover;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
